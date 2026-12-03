@@ -1,1396 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Dan Zeng's Publications</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <link href="css/slidefolio.css" rel="stylesheet">
-    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet">
-    <link href="css/own.css" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selected Publications · Dan Zeng</title>
+<style>
+:root{--ink:#333940;--muted:#515961;--link:#344884;--line:#e2e5e8;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font-family:var(--sans);line-height:1.5}
+.wrap{width:min(calc(100% - 88px),1240px);margin:0 auto}a{color:var(--link);text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #477abb;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:600 25px/1.25 var(--serif);text-decoration:none;color:var(--ink);letter-spacing:-.03em}
+.main-nav{display:flex;align-self:stretch;align-items:stretch;gap:27px}.main-nav a{font-size:14px;display:flex;align-items:center;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;padding:3px 0 1px}.main-nav a[aria-current],.main-nav a:hover{color:var(--link);border-bottom-color:var(--link)}
+main{padding-bottom:48px}.intro{padding:38px 0 19px}.intro h1{font:650 clamp(33px,4vw,47px)/1.12 var(--sans);letter-spacing:-.038em;margin:0 0 11px}.intro p{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 19px;font-size:14px;color:var(--muted);margin:0}.intro p a{font-weight:600}
+.years{display:flex;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.years a{font-size:13px;font-weight:600;color:var(--link);text-decoration:none;font-variant-numeric:tabular-nums}.years a:hover{text-decoration:underline}
+.year{scroll-margin:20px}.year h2{font:650 26px/1.2 var(--sans);letter-spacing:-.035em;margin:29px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.paper{padding:24px 0;display:grid;grid-template-columns:minmax(185px,26%) minmax(0,1fr);align-items:center;gap:clamp(27px,3.1vw,44px);border-bottom:1px solid var(--line)}
+.figure{position:relative;display:flex;align-items:center;justify-content:center;min-height:128px;padding:26px 4px 4px;background:#fff;box-shadow:0 3px 9px #1824322b,0 0 0 1px #e9eaec;cursor:zoom-in}
+.figure img{display:block;width:100%;height:auto;max-height:195px;object-fit:contain}.figure picture{display:block;width:100%}
+.ribbon{background:#293a90;color:white;font-weight:650;font-size:12px;letter-spacing:.015em;line-height:1.2;padding:5px 12px;white-space:nowrap}.figure .ribbon{position:absolute;left:-7px;top:7px;box-shadow:0 1px 2px #101d3726}
+.figure:hover,.figure:focus-visible{box-shadow:0 4px 13px #18243242,0 0 0 1px #cad2de}
+.figure:hover .ribbon,.figure:focus-visible .ribbon{background:#4061a6}
+.text-paper{padding-top:20px;padding-bottom:20px}.text-venue{align-self:start}.text-venue .ribbon{display:inline-block}
+.citation{min-width:0;overflow-wrap:anywhere}.citation h3{font-size:clamp(18px,1.65vw,22px);line-height:1.3;letter-spacing:-.017em;font-weight:650;margin:0 0 8px}.citation p{font-size:16px;line-height:1.5;margin:0}.venue{color:var(--muted)}.citation .authors{margin-top:5px}.authors strong{font-weight:700;text-decoration:underline;text-underline-offset:3px}.authors sup{font-size:.72em;line-height:0}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 21px;margin-top:10px}.links:empty{display:none}.links a{display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:650}.links svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}
+dialog{width:fit-content;max-width:min(1120px,95vw);max-height:92vh;overflow:auto;padding:17px;border:1px solid #c6c9cd;color:var(--ink);box-shadow:0 12px 48px #14213b3b}dialog::backdrop{background:#121923bb}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(89vh - 135px);margin:auto;object-fit:contain}.modal-bar{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:12px}.modal-bar p{font-size:15px;line-height:1.4;font-weight:600;margin:0}.modal-bar button{flex:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:3px;padding:5px 10px;font:600 13px var(--sans);color:var(--ink)}
+.marked-title{margin-bottom:8px;line-height:1.35}.marked-title h3{display:inline;margin:0}.citation-milestone{display:inline-block;white-space:nowrap;margin-inline-start:3px;color:#75521e;font-size:14px;font-weight:650;text-decoration:none}.citation-milestone span{color:#a86b12}.citation-milestone:hover,.citation-milestone:focus-visible{text-decoration:underline}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:white;padding:6px;z-index:5}
+@media(max-width:720px){.wrap{width:calc(100% - 42px)}.bar{min-height:60px}.brand{font-size:22px}.main-nav{gap:14px}.main-nav a{font-size:13px}.intro{padding:31px 0 17px}.years{gap:8px 15px}.paper{grid-template-columns:minmax(135px,29%) minmax(0,1fr);gap:18px}.figure{min-height:90px}.citation p{font-size:14px}.citation h3{font-size:17px}.year h2{font-size:29px}}
+@media(max-width:550px){.wrap{width:calc(100% - 38px)}.bar{gap:10px}.main-nav{gap:12px}.paper{grid-template-columns:1fr;gap:15px;padding:21px 0}.figure{width:min(100%,350px);min-height:90px}.figure img{max-height:170px}.text-paper{gap:10px}.intro p{font-size:13px;gap:3px 14px}.years{gap:8px 16px}.year h2{margin-top:24px;font-size:24px}.citation h3{font-size:19px}.citation p{font-size:15px}}
+@media print{.bar,.years,dialog,footer,.skip{display:none!important}.wrap{width:95%}.paper{break-inside:avoid}.intro{padding:0 0 10px}.links a{text-decoration:none}}
+</style>
 </head>
-<body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-        crossorigin="anonymous"></script>
-
-<script src="https://kit.fontawesome.com/7d22a40f76.js" crossorigin="anonymous"></script>
-<div id="nav" class="nav nav-bar body-font">
-    <nav class="navbar navbar-expand-lg " style="height: 45px;  text-transform: uppercase;">
-        <!-- Container wrapper -->
-        <div class="container">
-            <a class="navbar-brand" href="#"><img id="MDB-logo"
-                                                  src="./assert/022-unicorn.png"
-                                                  draggable="false" height="30"/>
-            </a>
-            <span class="navbar-brand nav-title" style="font-size: 25px; margin-left: -5px"><a class="nav-link" href="./index.html">DAN ZENG</a></span>
-
-            <div class="collapse navbar-collapse nav-text">
-                <ul class="nav" style="font-size: 13px">
-<!--                    <li class="nav-item"><a class="nav-link" style="color:black" href="#top">RESEARCH</a></li>-->
-                    <li class="nav-item"><a class="nav-link" style="color:black"
-                                            href="./publication.html">PUBLICATION</a>
-                    </li>
-<!--                    <li class="nav-item"><a class="nav-link" style="color:black" href="#publication">AWARDS AND-->
-<!--                        SERVICES</a></li>-->
-                    <li class="nav-item"><a class="nav-link" style="color:black" href="files/CurriculumVitae_DZeng_202607_en.pdf">CV</a>
-                    </li>
-                    <!--                <li class="nav-item"><a class="nav-link" style="color:white" href="#contact">Contact</a></li>-->
-                </ul>
-            </div>
-            <!-- Collapsible wrapper -->
-        </div>
-        <!-- Container wrapper -->
-    </nav>
-</div>
-
-<div id="about" class="header selected_publications">
-    <div class="container">
-        <div class="row justify-content-center ">
-            <div class="col-md-8">
-                <div class="row justify-content-center">
-                    <div class="text-left" style="margin-top: 5px">
-                        <span class="fs-4" style="font-weight:900">Research Publications</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="about publications">
-    <div class="container">
-        <div class="row justify-content-center ">
-            <div class="col-md-8 ">
-                <div class="row justify-content-center">
-                    <div>
-                        # indicates the corresponding author, and asterisk* indicates equally contributed.
-                        <!--2026--------------------------------------------------------------------------------------------->
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2026</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>VARPose: Flexible 2D Pose Densification via Visual Autoregressive Modeling for Enhanced 3D Lifting</h6>
-                                    <div class="mb-1 text-muted authors">Kaiyuan Pu*, Tiantian Yang*, <Strong>Dan Zeng</Strong>#
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the 34th ACM international conference on multimedia (MM), 2026. CCF-A.</em>
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="PDF" aria-disabled="true">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Supp" aria-disabled="true">
-                                            <i class="fa-solid fa-file-lines"></i> <span>Supp</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Poster" aria-disabled="true">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Video" aria-disabled="true">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Code" aria-disabled="true">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block" style="width: 200px;"></div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>GeoMAR: Unleashing Geometrically Aligned Features for Masked Auto-Regressive Blind Face Restoration</h6>
-                                    <div class="mb-1 text-muted authors">Lu Gan*, Hanyu Yan*, Chaofeng Chen, Junqi Hu, <Strong>Dan Zeng</Strong>#
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the 34th ACM international conference on multimedia (MM), 2026. CCF-A.</em>
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="PDF" aria-disabled="true">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Supp" aria-disabled="true">
-                                            <i class="fa-solid fa-file-lines"></i> <span>Supp</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Poster" aria-disabled="true">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Video" aria-disabled="true">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Code" aria-disabled="true">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block" style="width: 200px;"></div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Detail Continuation over a Trustworthy Coarse Scale for Autoregressive Super-Resolution</h6>
-                                    <div class="mb-1 text-muted authors">Hongyi Fang, Jiahui Wu, Yichen Yue, Benjia Zhou, <Strong>Dan Zeng</Strong>#
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the 34th ACM international conference on multimedia (MM), 2026. CCF-A.</em>
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="PDF" aria-disabled="true">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Supp" aria-disabled="true">
-                                            <i class="fa-solid fa-file-lines"></i> <span>Supp</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Poster" aria-disabled="true">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Video" aria-disabled="true">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="#" class="publication-resource dark-gray hint--top" data-hint="Code" aria-disabled="true">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block" style="width: 200px;"></div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>CapeNext: Rethinking and Refining Dynamic Support Information for Category-Agnostic Pose Estimation</h6>
-                                    <div class="mb-1 text-muted authors">Yu Zhu, <Strong>Dan Zeng</Strong>#, Shuiwang Li, Qijun Zhao, Qiaomu Shen, Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2026), pp. 13997-14004
-                                            </em>, 2026-01 (Singapore).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://doi.org/10.1609/aaai.v40i17.38410" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://arxiv.org/abs/2511.13102" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="arXiv">
-                                            <i class="fa-solid fa-file-lines"></i> <span>arXiv</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2026AAAI_CapeNext.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Learning an Adaptive and View-Invariant Vision Transformer for Real-Time UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors">You Wu, Yongxin Li, Mengyuan Liu, Xucheng Wang, Xiangyang Yang, Hengzhou Ye, <Strong>Dan Zeng</Strong>, Qijun Zhao, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Circuits and Systems for Video Technology
-                                            (TCSVT), 36(2), pp. 2403-2418</em>, 2026.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://doi.org/10.1109/TCSVT.2025.3636165" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2026TCSVT_AVTrack.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-
-                        <!--2025--------------------------------------------------------------------------------------------->
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2025</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Towards Real-Time UAV Tracking with Adaptive and Background-Aware Vision Transformers</h6>
-                                    <div class="mb-1 text-muted authors">Xiangyang Yang, <Strong>Dan Zeng</Strong>, Xucheng Wang, Hengzhou Ye, Xiaolan Xie, Qijun Zhao, Jihua Zhu, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Circuits and Systems for Video Technology
-                                            (TCSVT)</em>, 2025.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2025TCSVT_ABA-ViT.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025TCSVT_ABA-ViT.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Robust Palmprint Recognition via Multi-Stage Noisy Label Selection and Correction</h6>
-                                    <div class="mb-1 text-muted authors">Huikai Shao, Siyu Shi, Xuefeng Du, <Strong>Dan Zeng</Strong>, Dexing Zhong
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Image Processing
-                                            (TIP), 34, pp. 4591-4601</em>, 2025.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://doi.org/10.1109/TIP.2025.3588040" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025TIP_Palmprint.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Learning Occlusion-Robust Vision Transformers for Real-Time UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors">You Wu, Xucheng Wang, Xiangyang Yang, Mengyuan Liu, <Strong>Dan Zeng</Strong>, Hengzhou Ye, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025), pp. 17103-17113
-                                            </em>, 2025-06 (Nashville, USA).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Wu_Learning_Occlusion-Robust_Vision_Transformers_for_Real-Time_UAV_Tracking_CVPR_2025_paper.html" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://arxiv.org/abs/2504.09228" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="arXiv">
-                                            <i class="fa-solid fa-file-lines"></i> <span>arXiv</span>
-                                        </a>
-                                        <a href="https://github.com/wuyou3474/ORTrack" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025CVPR_ORTrack.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Adaptively Bypassing Vision Transformer Blocks for Efficient Visual Tracking</h6>
-                                    <div class="mb-1 text-muted authors">Xiangyang Yang, <Strong>Dan Zeng</Strong>, Xucheng Wang, You Wu, Hengzhou Ye, Qijun Zhao, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">Pattern Recognition
-                                            (PR), 161, 111278</em>, 2025-05.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://doi.org/10.1016/j.patcog.2024.111278" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://arxiv.org/abs/2406.08037" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="arXiv">
-                                            <i class="fa-solid fa-file-lines"></i> <span>arXiv</span>
-                                        </a>
-                                        <a href="https://github.com/xyyang317/ABTrack" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025PR_ABTrack.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>MambaNUT: Nighttime UAV Tracking via Mamba-based Adaptive Curriculum Learning</h6>
-                                    <div class="mb-1 text-muted authors">You Wu, Xiangyang Yang, Xucheng Wang, Hengzhou Ye, <Strong>Dan Zeng</Strong>, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of IEEE/RSJ International Conference on Intelligent Robots and Systems
-                                            (IROS), pp. 18864-18871</em>, 2025.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2025IROS_MambaNUT.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025IROS_MambaNUT.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>AbsText2Video: Embracing Abstract Annotations to Caption Video Dataset</h6>
-                                    <div class="mb-1 text-muted authors">Fan Xie, <Strong>Dan Zeng</Strong>#, Qiaomu Shen, Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">AAAI 2025 Workshop on Good Data for Generative Models and Generative Models for Good Data (Good-Data)
-                                            </em>, 2025-02 (Philadelphia, USA).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="https://openreview.net/forum?id=Sp7c6yQoL2" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2025AAAIWorkshop_AbsText2Video.jpg" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-
-                        <!--2024--------------------------------------------------------------------------------------------->
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2024</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Towards Labeling-free Fine-grained Animal Pose Estimation</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>, Yu Zhu, Shuiwang Li, Qijun Zhao, Qiaomu Shen, Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the 32th ACM international conference on multimedia (MM 2024), pp. 2545-2553
-                                            </em>, 2024-10 (Melbourne, Australia).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2024MM_Freenet.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2024MM_Freenet_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2024mm_video.mp4" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Video">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="https://github.com/yzrs/FreeNet" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2024MM_Freenet.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>GenUDC: High Quality 3D Mesh Generation With Unsigned Dual Contouring Representation</h6>
-                                    <div class="mb-1 text-muted authors">Ruowei Wang, Jiaqi Li, <Strong>Dan Zeng</Strong>, Xueqi Ma, Xu Zixiang, Jianwei Zhang, Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the 32th ACM international conference on multimedia (MM 2024), pp. 10862-10871
-                                            </em>, 2024-10 (Melbourne, Australia).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2024MM_GenUDC.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/TrepangCat/GenUDC" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2024MM_GenUDC.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Face Super Resolution with a High Frequency Highway</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>#(*), Wen Jiang(*), Xiao Yan, Weibo Fu, Qiaomu Shen, Raymond Veldhuis, Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">IET Image Processing
-                                            (IPR), 18(12), pp.3570-3586</em>, 2024-07.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/202IPR_H2F.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/danzeng1990/H2F-FaceSR" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2024IPR_H2F.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Learning Target-Aware Vision Transformers for Real-Time UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors">Shuiwang Li, Xiangyang Yang, Xucheng Wang, <strong>Dan Zeng</strong>#, Hengzhou Ye, Qijun Zhao#
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Geoscience and Remote Sensing
-                                            (TGRS), 62</em>, 2024-06.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2024TGRS.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/xyyang317/TATrack" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2024TGRS.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>CheetahTraj: Efficient Visualization for Large Trajectory Dataset with Quality
-                                        Guarantee</h6>
-                                    <div class="mb-1 text-muted authors">Qiaomu Shen, Chaozu Zhang,
-                                        Xiao Yan, Chuan Yang, <Strong>Dan Zeng</Strong>, Wei Zeng, Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Knowledge and Data Engineering
-                                            (TKDE), 36(11), pp. 5737-5752</em>, 2024-04.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2024TKDE.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/ChrisZcu/CheetahTraj" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/cheetahTraj.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Enhancing UAV Tracking: A Focus on Discriminative Representations using
-                                        Contrastive Instances</h6>
-                                    <div class="mb-1 text-muted authors">Xucheng Wang(*), <Strong>Dan Zeng(*)</Strong>,
-                                        Yongxin Li, Mingliang Zou,
-                                        Qijun Zhao and Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">Journal of Real-Time Image Processing</em>, 2024-04, 21(3),
-                                        p.78.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2024JRTIP.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2024JRTIP.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <!--2023--------------------------------------------------------------------------------------------->
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2023</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Data-Scarce Animal Face Alignment via Bi-Directional Cross-Species Knowledge
-                                        Transfer</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>, Shanchuan Hong,
-                                        Shuiwang Li, Qiaomu Shen and Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In Proceedings of the 31st ACM International Conference on
-                                            Multimedia (ACM MM)</em>,
-                                        pp. 8475-8485, 2023-10 (Ottawa, Canada).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023MM.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2023MM_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2023MM_slides.pptx" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                        <a href="./files/2023mm_video.mp4" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Video">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="https://github.com/danzeng1990/Meta-CSKT" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023MM_cskt.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Adaptive and Background-Aware Vision Transformer for Real-Time UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors">Shuiwang Li, Xiangyang Yang, <Strong>Dan
-                                        Zeng(#)</Strong>, Xucheng Wang
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the IEEE/CVF International Conference on
-                                            Computer Vision (ICCV 2023)</em>,
-                                        pp. 13989-14000, 2023-10 (Pairs, France).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023ICCV.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2023ICCV_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2023ICCV_slides.pptx" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                        <a href="https://github.com/xyyang317/Aba-ViTrack" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023ICCV.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Analyzing and Combating Attribute Bias for Face Restoration</h6>
-                                    <div class="mb-1 text-muted authors">Zelin Li, <Strong>Dan Zeng(#)</Strong>, Xiao
-                                        Yan, Qiaomu Shen and Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the Thirty-Second International Joint
-                                            Conference on Artificial Intelligence (IJCAI 2023)</em>,
-                                        pp. 1151-1159, 2023-08 (Macao, China).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023IJCAI.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2023IJCAI_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2023IJCAI_slides.pptx" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                        <a href="https://github.com/Seeyn/DebiasFR" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023IJCAI.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>QEVIS: Multi-grained Visualizing of Distributed Query Execution</h6>
-                                    <div class="mb-1 text-muted authors">Qiaomu Shen, Zhengxin You, Xian Yao, Chaozu
-                                        Zhang,
-                                        Ke Xu, Jianbin Qin, <Strong>Dan Zeng</Strong> and Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Visualization and Computer Graphics
-                                            (TVCG)</em>,
-                                        2023-10.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023TVCG.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/DBGroup-SUSTech/QEVIS" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023TVCG.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Towards Discriminative Representations with Contrastive Instances for Real-Time
-                                        UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>, Mingliang Zou,
-                                        Xucheng Wang and Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">In 2023 IEEE International Conference on Multimedia and Expo
-                                            (ICME 2023)</em>,
-                                        pp. 1349-1354, 2023-07 (Brisbane, Australia).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023ICME.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/DRCI2022" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023ICME.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Rethinking Dual-Stream Super-Resolution Semantic Learning in Medical Image
-                                        Segmentation</h6>
-                                    <div class="mb-1 text-muted authors">Zhongxi Qiu, Yan Hu, Xiaoshan Chen, <Strong>Dan
-                                        Zeng</Strong>,
-                                        Qingyong Hu and Jiang Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence
-                                            (TPAMI)</em>, 10.1109/TPAMI.2023.3322735, 2023-10.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023TPAMI.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/Qsingle/imed_vision" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023TPAMI.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Cascaded Face Super-Resolution with Shape and Identity Priors</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>, Zelin Li, Xiao Yan,
-                                        Wen Jiang,
-                                        Xinshao Wang, Jiang Li and Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">IET Image Processing</em>,
-                                        17(11), pp.3309-3322, 2023-06.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023IPR_CSRNet.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/AnonymousExplorer/CSRNet" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023IPR_CSRNet.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Robust Partial Face Recognition using Multi-label Attributes</h6>
-                                    <div class="mb-1 text-muted authors">Gaoli Sang, <Strong>Dan Zeng</Strong>, Chao
-                                        Yan, Raymond Veldhuis and Luuk Spreeuwers
-                                    </div>
-                                    <div>
-                                        <em class="venue">Intelligent Data Analysis</em>,
-                                        pp.1-16, 2023-06.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2023JCS.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2023JCS.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2022--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2022</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Face2Exp: Combating Data Biases for Facial Expression Recognition</h6>
-                                    <div class="mb-1 text-muted authors"><Strong>Dan Zeng</Strong>, Zhiyuan Lin, Xiao
-                                        Yan,
-                                        Yuting liu, Fei Wang and Bo Tang
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Proceedings of the IEEE/CVF Conference on Computer Vision
-                                            and
-                                            Pattern Recognition
-                                            (CVPR 2022)</em>, pp. 20291-20300, 2022-06 (New Orleans, USA).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022CVPR.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2022CVPR_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2022CVPR_slides.pptx" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                        <a href="./files/2024cvpr_video.mp4" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Video">
-                                            <i class="fa-brands fa-youtube"></i> <span>Video</span>
-                                        </a>
-                                        <a href="https://github.com/danzeng1990/Face2Exp" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022CVPR.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Rank-based filter pruning for real-time UAV tracking</h6>
-                                    <div class="mb-1 text-muted authors">Xucheng Wang(*), <Strong>Dan Zeng(*)</Strong>,
-                                        Qijun Zhao, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">2022 IEEE International Conference on Multimedia and Expo
-                                            (ICME
-                                            2022)</em>,
-                                        pp. 01-06, 2022-07 (Taipei, Taiwan, China).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022ICME.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/P-SiamFCpp/P-SiamFCppp" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022ICME.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>SuperVessel: Segmenting High-resolution Vessel from Low-resolution Retinal
-                                        Image</h6>
-                                    <div class="mb-1 text-muted authors">Yan Hu, Zhongxi Qiu, <Strong>Dan Zeng</Strong>,
-                                        Li Jiang, Chen Lin, Jiang Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In Chinese Conference on Pattern Recognition and Computer
-                                            Vision
-                                            (PRCV 2022) </em>,
-                                        pp. 178-190, 2022-10 (Shenzhen, China).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022PRCV.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href=" at https://github.com/Qsingle/Megvision" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022PRCV.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Effciency and Precision Trade-offs in UAV Tracking with Filter Pruning and
-                                        Dynamic
-                                        Channel Weighting</h6>
-                                    <div class="mb-1 text-muted authors">Pengzhi Zhong(*), <strong>Dan Zeng(*)</strong>,
-                                        Xucheng Wang, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In FSDM </em>,
-                                        pp. 265-273, 2022-11 (Xiamen, China).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022FSDM.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022FSDM.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Learning Disentangled Representation in Pruning for real-time UAV Tracking</h6>
-                                    <div class="mb-1 text-muted authors">Pengzhi Zhong(*), <strong>Dan Zeng(*)</strong>,
-                                        Xucheng Wang, Shuiwang Li
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In Asian Conference on Machine Learning </em>,
-                                        pp. 690-750, 2022-12 (Hyderabad, India).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022ACML.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/PD-SiamFCpp/-PD-SiamFCpp" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022ACML.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Combating Spatial Redundancy with Spectral Norm Attention in Convolutional
-                                        Learners</h6>
-                                    <div class="mb-1 text-muted authors">Jiansheng Fang, <strong>Dan Zeng</strong>, Xiao
-                                        Yan, Yubing Zhang, Hongbo Liu, Bo Tang, Ming Yang, Jiang Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue"> Neurocomputing </em>,
-                                        511, pp.105-116, 2022-10.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2022Neurocomputing.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2022Neurocomputing.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2021--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2021</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Combating Ambiguity for hash-code Learning in Medical Instance Retrieval</h6>
-                                    <div class="mb-1 text-muted authors">Jiansheng Fang, Huazhu Fu, <strong>Dan
-                                        Zeng</strong>, Xiao Yan, and Jiang Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE Journal of Biomedical and Health Informatics</em>,
-                                        25(10), pp.3943-3954, 2021-05.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2021JBHI.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="https://github.com/fjssharpsword/YNet" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Code">
-                                            <i class="fa-brands fa-github"></i> <span>Code</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2021JBHI.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Occlusion Invariant Face Recognition Using Simultaneous Segmentation</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>, Raymond Veldhuis,
-                                        Luuk
-                                        Spreeuwers, Richard Arendsen
-                                    </div>
-                                    <div>
-                                        <em class="venue">IET biometrics</em>,
-                                        10(6), pp.679-691, 2021-04.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2021BME.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2021BME.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>A survey of face recognition techniques under occlusion</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>, Raymond Veldhuis,
-                                        Luuk
-                                        Spreeuwers
-                                    </div>
-                                    <div>
-                                        <em class="venue">IET biometrics</em>,
-                                        10(6), pp.581-606, 2021-04.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2021Survey.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2021Survey.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2020--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2020</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Joint Face Alignment and 3D Face Reconstruction with Application to Face
-                                        Recognition</h6>
-                                    <div class="mb-1 text-muted authors">Feng Liu, Qijun Zhao, Xiaoming Liu, <strong>Dan
-                                        Zeng</strong>
-                                    </div>
-                                    <div>
-                                        <em class="venue">IEEE transactions on pattern analysis and machine
-                                            intelligence</em>,
-                                        42(3), pp.664-678, 2020-03.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2020TPAMI.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2020TPAMI.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <!--2019--------------------------------------------------------------------------------------------->
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2019</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Likelihood Ratio based Loss to finetune CNNs for Very Low Resolution Face
-                                        Verification</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>, Raymond Veldhuis,
-                                        Luuk
-                                        Spreeuwers, Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In 2019 International Conference on Biometrics (ICB
-                                            2019, Oral)</em>,
-                                        pp.1-8, 2019-06 (Crete, Greece).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2019ICB.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2019ICB_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2019ICB_slides.pptx" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2019ICB.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Combined training strategy for low-resolution face recognition with limited
-                                        application specific data</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>,Luuk Spreeuwers,
-                                        Raymond
-                                        Veldhuis, Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">IET Image Processing</em>,
-                                        13(10), pp.1790-1796, 2019-08.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2019IPR.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2019IPR.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2018--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2018</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Disentangling Features in 3D Face Shapes for Joint Face Reconstruction and
-                                        Recognition</h6>
-                                    <div class="mb-1 text-muted authors">Feng Liu, Ronghang Zhu, <strong>Dan
-                                        Zeng</strong>,
-                                        Qijun Zhao, Xiaoming Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue"> In Proceedings of the IEEE Conference on Computer Vision and
-                                            Pattern Recognition (CVPR 2018)</em>,
-                                        pp. 5216-5225, 2018-06 (Salt Lack City, USA).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2018CVPR.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2018CVPR_supple.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2018CVPR.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-
-                        </div>
-                    </div>
-                    <!--2017--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2017</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>On 3D face reconstruction via cascaded regression in shape space</h6>
-                                    <div class="mb-1 text-muted authors">Feng Liu, <strong>Dan Zeng</strong>, Jing Li,
-                                        Qijun
-                                        Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">Frontiers of Information Technology & Electronic
-                                            Engineering</em>,
-                                        18(12), pp.1978-1990, 2018-02.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2017FoITEE.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2017FoITEE.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Examplar Coherent 3D Face Reconstruction from Forensic Mugshot Database</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan
-                                        Zeng</strong>,
-                                        Qijun Zhao, Shuqin Long, Jing Li
-                                    </div>
-                                    <div>
-                                        <em class="venue">Image and Vision Computing</em>,
-                                        58, pp.193-203, 2017-02.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2017IVC.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2017IVC.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2016--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2016</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Joint Face Alignment and 3D Face Reconstruction</h6>
-                                    <div class="mb-1 text-muted authors">Feng Liu, <strong>Dan Zeng</strong>, Qijun
-                                        Zhao,
-                                        Xiaoming Liu
-                                    </div>
-                                    <div>
-                                        <em class="venue">In Computer Vision–ECCV 2016: 14th European Conference (ECCV
-                                            2016)</em>,
-                                        pp. 545-560, 2016-10 (Amsterdam, the Netherlands).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2016ECCV.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2016ECCV.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Towards resolution invariant face recognition in uncontrolled scenarios</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>, Hu Chen, Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">In 2016 International conference on biometrics (ICB 2016)</em>,
-                                        pp. 1-8, 2016-10 (Halmstad, Sweden).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2016ICB.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                        <a href="./files/2016ICB_poster.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Poster">
-                                            <i class="fa-solid fa-panorama"></i> <span>Poster</span>
-                                        </a>
-                                        <a href="./files/2016ICB_Spotlight.ppt" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="Slides">
-                                            <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2016ICB.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>A Novel Approach to Mugshot Based Arbitrary View Face Recognition</h6>
-                                    <div class="mb-1 text-muted authors"><strong>Dan Zeng</strong>,Shuqin Long, Jing Li,
-                                        Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">Journal of the Optical Society of Korea</em>,
-                                        20(2), pp. 239-244, 2016-04.
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2016JOSK.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2016JOSK.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                    <!--2015--------------------------------------------------------------------------------------------->
-                    <div>
-                        <div class="row g-0 pubYearContainer">
-                            <div class="text-left" style="margin-top: 5px"><span>2015</span></div>
-                        </div>
-                        <div class="publication-container">
-                            <div class="row g-0 rounded overflow-hidden flex-md-row  h-md-150 position-relative">
-                                <div class="col">
-                                    <h6>Example based 3D Face Reconstruction from Uncalibrated Frontal and Profile
-                                        Images</h6>
-                                    <div class="mb-1 text-muted authors">Jing Li, Shuqin Long, <strong>Dan Zeng</strong>,
-                                        Qijun Zhao
-                                    </div>
-                                    <div>
-                                        <em class="venue">In 2015 International conference on biometrics (ICB 2015)</em>,
-                                        pp. 193-200, 2015-05 (Phuket, Thailand).
-                                    </div>
-                                    <div class="resource_container">
-                                        <a href="./files/2015ICB.pdf" target="_blank"
-                                           class="publication-resource dark-gray hint--top" data-hint="PDF">
-                                            <i class="fa-solid fa-file"></i> <span>PDF</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-auto d-none d-lg-block">
-                                    <img src="./pubImg/2015ICB.png" class="rounded float-start paper_image_size"
-                                         alt="notfound">
-                                </div>
-                                <hr class="hr-gradient">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-<footer>
-    <div class="container">
-        <div class="row flex-justify-center">
-            <div class="col-md-6 col-md-offset-3 text-center">
-                <span style="font-size: 10px">Copyright &copy; 2026</span>
-            </div>
-        </div>
-    </div>
-</footer>
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#content">Skip to selected publications</a>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="icon-paper" viewBox="0 0 20 20"><path d="M5 2h7l4 4v12H5zM12 2v5h4M7.5 10h6M7.5 13h6"/></symbol>
+<symbol id="icon-link" viewBox="0 0 20 20"><path d="m8 12 4-4M6.2 10l-1.6 1.6a2.7 2.7 0 0 0 3.8 3.8l2.4-2.4M9.2 7l2.4-2.4a2.7 2.7 0 0 1 3.8 3.8L13.7 10"/></symbol>
+<symbol id="icon-dataset" viewBox="0 0 20 20"><path d="M3 5v10a7 2.7 0 0 0 14 0V5" fill="currentColor" fill-opacity=".09"/><ellipse cx="10" cy="5" rx="7" ry="2.7" fill="currentColor" fill-opacity=".16"/><path d="M3 10a7 2.7 0 0 0 14 0"/></symbol>
+<symbol id="icon-code" viewBox="0 0 20 20"><path d="m6 6-4 4 4 4m8-8 4 4-4 4M11.7 3.5 8.3 16.5"/></symbol>
+<symbol id="icon-play" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m8 7 5 3-5 3z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><a class="brand" href="./index.html">Dan Zeng</a><nav class="main-nav" aria-label="Main"><a href="./index.html">Home</a><a href="./publication.html" aria-current="page">Selected Publications</a><a href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf" target="_blank" rel="noopener">CV</a></nav></div></header>
+<main class="wrap" id="content"><div class="intro"><h1>Selected Publications</h1><p><a href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf">Full publication list in CV</a><span># Corresponding author</span><span>* Equal contribution</span></p></div>
+<nav class="years" aria-label="Jump to a publication year"><a href="#y2027">2027</a><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2020">2020</a><a href="#y2019">2019</a><a href="#y2018">2018</a><a href="#y2017">2017</a><a href="#y2016">2016</a><a href="#y2015">2015</a></nav><section class="year" id="y2027" aria-labelledby="year-2027"><h2 id="year-2027">2027</h2>
+<article id="C26" data-venue="AAAI" class="paper with-figure">
+         <a class="figure" href="publication-assets/glare-fig1.webp" data-detail-motion="publication-assets/glare-fig1-motion.webp" data-detail-alt="GLARE-Face Figure 1: global DINO injection in VAR and local DINO masked autoregression at each scale" aria-label="Enlarge figure for GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/glare-fig1-local-dino-motion.webp"><img src="publication-assets/glare-fig1-local-dino.webp" width="1056" height="558" loading="eager" alt="Uniform (red) and local-aware (green) initialization reach the same minimum on the upper curve. On the lower curve, uniform initialization stops in a shallower minimum."></picture>
+     <span class="ribbon">AAAI 2027</span></a><div class="citation"><h3>GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration</h3><p class="venue">41st AAAI Conference on Artificial Intelligence, 2027 · Accepted</p>
+         <p class="authors">Tingfeng Hu<sup>*</sup>, Feixiang He<sup>*</sup>, Wenzhe Zhen, Shuiwang Li, <strong>Dan Zeng</strong><sup>#</sup></p><div class="links"></div></div></article>
+</section>
+<section class="year" id="y2026" aria-labelledby="year-2026"><h2 id="year-2026">2026</h2>
+<article id="C25" data-venue="NeurIPS" class="paper with-figure">
+         <a class="figure" href="publication-assets/nereus-tasks-detail.webp" data-detail-alt="Nereus Figure 6: fine-grained marine organism attributes, region-aware counting, camouflage categories and density hotspots." aria-label="Enlarge figure for Nereus: A Large-Scale Underwater Dataset for Fine-Grained Attribute Understanding and Grounded Counting Perception">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/nereus-tasks-motion.webp"><img src="publication-assets/nereus-qualitative.webp" width="912" height="478" loading="eager" alt="Nereus Figure 6: pufferfish and cuttlefish attributes, semantic region counts, and fish counts by camouflage visibility."></picture>
+     <span class="ribbon">NeurIPS 2026</span></a><div class="citation"><h3>Nereus: A Large-Scale Underwater Dataset for Fine-Grained Attribute Understanding and Grounded Counting Perception</h3><p class="venue">NeurIPS 2026 · Evaluations and Datasets Track</p>
+         <p class="authors">Jingtao Deng<sup>*</sup>, Zihao Jin<sup>*</sup>, Yuehe Chen, Feixiang He, Shuiwang Li, <strong>Dan Zeng</strong><sup>#</sup></p><div class="links"><a href="https://arxiv.org/pdf/2610.41705" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://arxiv.org/abs/2610.41705" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="publication-assets/neurips26-nereus-poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://brl-sysu.github.io/Nereus/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-link"/></svg>Project</a><a href="https://huggingface.co/datasets/Nereusdata/Nereus" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-dataset"/></svg>Dataset</a></div></div></article>
+<article id="C24" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/varpose-density-detail.webp" data-detail-alt="Sparse and densified 2D poses from Figure 1(e), followed by both examples from Figure 4 with 161-joint inputs, 17-joint and 161-joint MixSTE predictions, and ground truth." aria-label="Enlarge figure for VARPose: Flexible 2D Pose Densification via Visual Autoregressive Modeling for Enhanced 3D Lifting">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/varpose-density-motion.webp"><img src="publication-assets/varpose-density-still.webp" width="636" height="342" loading="lazy" alt="VARPose densifies a 17-joint 2D pose to 161 joints. On an occluded arm, MixSTE with the densified input recovers an elbow bend closer to ground truth."></picture>
+     <span class="ribbon">ACM MM 2026</span></a><div class="citation"><h3>VARPose: Flexible 2D Pose Densification via Visual Autoregressive Modeling for Enhanced 3D Lifting</h3><p class="venue">Proceedings of the 34th ACM International Conference on Multimedia (ACM MM), Rio de Janeiro, Brazil, 2026</p>
+         <p class="authors">Kaiyuan Pu<sup>*</sup>, Tiantian Yang<sup>*</sup>, <strong>Dan Zeng</strong><sup>#</sup></p><div class="links"><a href="https://arxiv.org/pdf/2608.02214" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://arxiv.org/abs/2608.02214" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="publication-assets/varpose-acmmm26-poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://github.com/BRL-SYSU/VARPose" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a><a href="https://troyesivantty.github.io/VARPose-project/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-link"/></svg>Project</a></div></div></article>
+<article id="C23" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/geomar-fig1b.webp" data-detail-motion="publication-assets/geomar-fig1b-motion.webp" data-detail-alt="GeoMAR: multi-step code prediction refinement, including Step 0, Step t, Step T-1, and the codebook." aria-label="Enlarge figure for GeoMAR: Unleashing Geometrically Aligned Features for Masked Autoregressive Blind Face Restoration">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/geomar-fig1b-motion-thumb.webp"><img src="publication-assets/geomar-fig1b-thumb.webp" width="1200" height="433" loading="lazy" alt="GeoMAR compares a single dashed prediction path with step-by-step masked code refinement."></picture>
+     <span class="ribbon">ACM MM 2026</span></a><div class="citation"><h3>GeoMAR: Unleashing Geometrically Aligned Features for Masked Autoregressive Blind Face Restoration</h3><p class="venue">Proceedings of the 34th ACM International Conference on Multimedia (ACM MM), Rio de Janeiro, Brazil, 2026</p>
+         <p class="authors">Lu Gan<sup>*</sup>, Hanyu Yan<sup>*</sup>, Chaofeng Chen, Junqi Hu, <strong>Dan Zeng</strong><sup>#</sup></p><div class="links"><a href="https://arxiv.org/pdf/2608.03923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://arxiv.org/abs/2608.03923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="publication-assets/geomar-acmmm26-poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://github.com/BRL-SYSU/GeoMAR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a><a href="https://brl-sysu.github.io/GeoMAR/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-link"/></svg>Project</a></div></div></article>
+<article id="C22" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/k2nsr-natural.webp" data-detail-alt="K2N Figure 4: five natural-image examples with low-resolution inputs, high-resolution references and seven super-resolution methods." aria-label="Enlarge figure for Detail Continuation over a Trustworthy Coarse Scale for Autoregressive Super-Resolution">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/k2n-qualitative-examples.webp"><img src="publication-assets/k2n-qualitative-insets.webp" width="423" height="172" loading="lazy" alt="K2N Figure 4: a stone carving detail compared across PASD, K2N and the high-resolution reference. The animated preview also shows a penguin and a painted pavilion."></picture>
+     <span class="ribbon">ACM MM 2026</span></a><div class="citation"><h3>Detail Continuation over a Trustworthy Coarse Scale for Autoregressive Super-Resolution</h3><p class="venue">Proceedings of the 34th ACM International Conference on Multimedia (ACM MM), Rio de Janeiro, Brazil, 2026</p>
+         <p class="authors">Hongyi Fang, Jiahui Wu, Yichen Yue, Benjia Zhou, <strong>Dan Zeng</strong><sup>#</sup></p><div class="links"><a href="https://arxiv.org/pdf/2608.01823" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://arxiv.org/abs/2608.01823" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="publication-assets/k2n-acmmm26-poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://github.com/BRL-SYSU/K2NSR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a><a href="https://github.com/BRL-SYSU/K2NSR/blob/main/README.md" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-link"/></svg>Project</a></div></div></article>
+<article id="C21" data-venue="AAAI" class="paper with-figure">
+         <a class="figure" href="publication-assets/capenext-comparison-detail.webp" data-detail-alt="Supplementary Figure 2: ground truth, CapeX, and CapeNext keypoints for five examples from the MP-100 test set." aria-label="Enlarge figure for CapeNext: Rethinking and refining dynamic support information for category-agnostic pose estimation">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/capenext-comparison-motion.webp"><img src="publication-assets/capenext-comparison.webp" width="556" height="245" loading="lazy" alt="CapeX and CapeNext keypoint predictions on an animal’s face, chair legs, and a bird’s feet, from Supplementary Figure 2."></picture>
+     <span class="ribbon">AAAI 2026</span></a><div class="citation"><h3>CapeNext: Rethinking and refining dynamic support information for category-agnostic pose estimation</h3><p class="venue">In Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2026), pp. 13997-14004, 2026-01 (Singapore).</p>
+         <p class="authors">Yu Zhu, <strong>Dan Zeng</strong><sup>#</sup>, Shuiwang Li, Qijun Zhao, Qiaomu Shen, Bo Tang</p><div class="links"><a href="https://www.danzeng.org/files/2026AAAI_CapeNext.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://arxiv.org/abs/2511.13102" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="https://github.com/yzrs/CapeNext" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J26" data-venue="TCSVT" class="paper with-figure">
+         <a class="figure" href="./pubImg/2025TCSVT_ABA-ViT.jpg" data-detail-alt="Figure from Toward Real-Time UAV Tracking With Adaptive and Background-Aware Vision Transformers" aria-label="Enlarge figure for Toward Real-Time UAV Tracking With Adaptive and Background-Aware Vision Transformers">
+     <img src="./pubImg/2025TCSVT_ABA-ViT.jpg" width="1850" height="824" loading="lazy" alt="Figure from Toward Real-Time UAV Tracking With Adaptive and Background-Aware Vision Transformers">
+     <span class="ribbon">TCSVT 2026</span></a><div class="citation"><h3>Toward Real-Time UAV Tracking With Adaptive and Background-Aware Vision Transformers</h3><p class="venue">IEEE Transactions on Circuits and Systems for Video Technology, 2026, 36(5), pp. 7395–7410</p>
+         <p class="authors">Xiangyang Yang, <strong>Dan Zeng</strong>, Xucheng Wang, Hengzhou Ye, Xiaolan Xie, Qijun Zhao, Jihua Zhu, Shuiwang Li</p><div class="links"><a href="files/2025TCSVT_ABA-ViT.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a></div></div></article>
+<article id="J25" data-venue="Inf. Sci." class="paper with-figure">
+         <a class="figure" href="publication-assets/j25-figure.webp" data-detail-alt="Daytime and nighttime tracking comparisons, selected frames from UniTrack Figure 3" aria-label="Enlarge figure for UniTrack: Unifying day and night tracking with continual learning">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/unitrack-keyframes.gif"><img src="publication-assets/j25-figure.webp" width="428" height="268" loading="lazy" alt="Daytime and nighttime tracking comparisons, selected frames from UniTrack Figure 3"></picture>
+     <span class="ribbon">Inf. Sci. 2026</span></a><div class="citation"><h3>UniTrack: Unifying day and night tracking with continual learning</h3><p class="venue">Information Sciences, 2026, 735, article 123081</p>
+         <p class="authors">Jiwei Mo<sup>*</sup>, Feixiang He<sup>*</sup>, Pengzhi Zhong, Qijun Zhao, <strong>Dan Zeng</strong>, Ling Huang, Shuiwang Li, Xianhao Shen</p><div class="links"><a href="files/2026INS_UniTrack.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a></div></div></article>
+<article id="J24" data-venue="IoT-J" class="paper with-figure">
+         <a class="figure" href="publication-assets/j24-figure.webp" data-detail-alt="RGB input and SpikeYOLOX pedestrian detections, cropped from SMTrack Figure 1" aria-label="Enlarge figure for SMTrack: End-to-End Trained Spiking Neural Networks for Multi-Object Tracking in RGB Videos">
+     <img src="publication-assets/j24-figure.webp" width="654" height="255" loading="lazy" alt="RGB input and SpikeYOLOX pedestrian detections, cropped from SMTrack Figure 1">
+     <span class="ribbon">IoT-J 2026</span></a><div class="citation"><h3>SMTrack: End-to-End Trained Spiking Neural Networks for Multi-Object Tracking in RGB Videos</h3><p class="venue">IEEE Internet of Things Journal, 2026, 13(9), pp. 18797–18806</p>
+         <p class="authors">Pengzhi Zhong, Xinzhe Wang, <strong>Dan Zeng</strong>, Qihua Zhou, Feixiang He, Shuiwang Li</p><div class="links"><a href="https://ieeexplore.ieee.org/document/11381993" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://arxiv.org/pdf/2508.14607" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/OpenCodeGithub/SMTrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J20" data-venue="TCSVT" class="paper with-figure">
+         <a class="figure" href="./pubImg/2026TCSVT_AVTrack.jpg" data-detail-alt="Figure from Learning an adaptive and view-invariant vision transformer for real-time UAV tracking" aria-label="Enlarge figure for Learning an adaptive and view-invariant vision transformer for real-time UAV tracking">
+     <img src="./pubImg/2026TCSVT_AVTrack.jpg" width="819" height="662" loading="lazy" alt="Figure from Learning an adaptive and view-invariant vision transformer for real-time UAV tracking">
+     <span class="ribbon">TCSVT 2026</span></a><div class="citation"><h3>Learning an adaptive and view-invariant vision transformer for real-time UAV tracking</h3><p class="venue">IEEE Transactions on Circuits and Systems for Video Technology (TCSVT), 36(2), pp. 2403-2418, 2026.</p>
+         <p class="authors">You Wu, Yongxin Li, Mengyuan Liu, Xucheng Wang, Xiangyang Yang, Hengzhou Ye, <strong>Dan Zeng</strong>, Qijun Zhao, Shuiwang Li</p><div class="links"><a href="files/2026TCSVT_AVTrack.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://github.com/wuyou3474/AVTrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+</section>
+<section class="year" id="y2025" aria-labelledby="year-2025"><h2 id="year-2025">2025</h2>
+<article id="J23" data-venue="CJE" class="paper with-figure">
+         <a class="figure" href="publication-assets/t2v-survey-fig4.webp" data-detail-alt="Figure 4: academic and industry advances in text-to-video generation from 2017 to 2024, color-coded by modeling approach." aria-label="Enlarge figure for A Comprehensive Survey on Text-to-Video Generation">
+     <img src="publication-assets/t2v-survey-fig4-thumb.webp" width="614" height="202" loading="lazy" alt="Figure 4: timeline of text-to-video generation methods in academia and industry, 2017–2024.">
+     <span class="ribbon">CJE 2025</span></a><div class="citation"><h3>A Comprehensive Survey on Text-to-Video Generation</h3><p class="venue">Chinese Journal of Electronics, 2025, 34(4), pp. 1009–1036</p>
+         <p class="authors">Fan Xie, <strong>Dan Zeng</strong><sup>#</sup>, Qiaomu Shen, Bo Tang</p><div class="links"><a href="https://cje.ejournal.org.cn/article/pdf/preview/10.23919/cje.2024.00.151.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a></div></div></article>
+<article id="C20" data-venue="AAAI Workshop" class="paper with-figure">
+         <a class="figure" href="./pubImg/2025AAAIWorkshop_AbsText2Video.jpg" data-detail-alt="Figure from AbsText2Video: Embracing Abstract Annotations to Caption Video Dataset" aria-label="Enlarge figure for AbsText2Video: Embracing Abstract Annotations to Caption Video Dataset">
+     <img src="./pubImg/2025AAAIWorkshop_AbsText2Video.jpg" width="1028" height="421" loading="lazy" alt="Figure from AbsText2Video: Embracing Abstract Annotations to Caption Video Dataset">
+     <span class="ribbon">AAAI Workshop 2025</span></a><div class="citation"><h3>AbsText2Video: Embracing Abstract Annotations to Caption Video Dataset</h3><p class="venue">AAAI 2025 Workshop on Good Data for Generative Models and Generative Models for Good Data (Good-Data), 2025-02 (Philadelphia, USA).</p>
+         <p class="authors">Fan Xie, <strong>Dan Zeng</strong><sup>#</sup>, Qiaomu Shen, Bo Tang</p><div class="links"><a href="https://openreview.net/forum?id=Sp7c6yQoL2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://github.com/xiefan233/AbsText2Video" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-dataset"/></svg>Dataset</a></div></div></article>
+<article id="J22" data-venue="PR" class="paper with-figure">
+         <a class="figure" href="./pubImg/2025PR_ABTrack.jpg" data-detail-alt="Figure from Adaptively bypassing vision transformer blocks for efficient visual tracking" aria-label="Enlarge figure for Adaptively bypassing vision transformer blocks for efficient visual tracking">
+     <img src="./pubImg/2025PR_ABTrack.jpg" width="731" height="252" loading="lazy" alt="Figure from Adaptively bypassing vision transformer blocks for efficient visual tracking">
+     <span class="ribbon">PR 2025</span></a><div class="citation"><h3>Adaptively bypassing vision transformer blocks for efficient visual tracking</h3><p class="venue">Pattern Recognition (PR), 161, 111278, 2025-05.</p>
+         <p class="authors">Xiangyang Yang, <strong>Dan Zeng</strong>, Xucheng Wang, You Wu, Hengzhou Ye, Qijun Zhao, Shuiwang Li</p><div class="links"><a href="files/2025PR_ABTrack.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://arxiv.org/abs/2406.08037" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="https://github.com/xyyang317/ABTrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J21" data-venue="TIP" class="paper with-figure">
+         <a class="figure" href="publication-assets/palmprint-fig4.webp" data-detail-alt="Figure 4: four palmprint samples from each of the PolyU Multi-Spectral, XJTU-UP, MPD, Tongji, and IIT-D databases." aria-label="Enlarge figure for Robust Palmprint Recognition via Multi-Stage Noisy Label Selection and Correction">
+     <img src="publication-assets/palmprint-fig4-samples.webp" width="434" height="321" loading="lazy" alt="Six palmprint samples from the XJTU-UP, MPD, and IIT-D databases, selected from Figure 4.">
+     <span class="ribbon">TIP 2025</span></a><div class="citation"><h3>Robust Palmprint Recognition via Multi-Stage Noisy Label Selection and Correction</h3><p class="venue">IEEE Transactions on Image Processing (TIP), 34, pp. 4591-4601, 2025.</p>
+         <p class="authors">Huikai Shao, Siyu Shi, Xuefeng Du, <strong>Dan Zeng</strong>, Dexing Zhong</p><div class="links"><a href="files/2025TIP_Palmprint.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a></div></div></article>
+<article id="C19" data-venue="CVPR" class="paper with-figure">
+         <a class="figure" href="./pubImg/2025CVPR_ORTrack.jpg" data-detail-alt="Figure from Learning occlusion-robust vision transformers for real-time uav tracking" aria-label="Enlarge figure for Learning occlusion-robust vision transformers for real-time uav tracking">
+     <img src="./pubImg/2025CVPR_ORTrack.jpg" width="891" height="358" loading="lazy" alt="Figure from Learning occlusion-robust vision transformers for real-time uav tracking">
+     <span class="ribbon">CVPR 2025</span></a><div class="citation"><h3>Learning occlusion-robust vision transformers for real-time uav tracking</h3><p class="venue">In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025), pp. 17103-17113, 2025-06 (Nashville, USA).</p>
+         <p class="authors">You Wu, Xucheng Wang, Xiangyang Yang, Mengyuan Liu, <strong>Dan Zeng</strong>, Hengzhou Ye, Shuiwang Li</p><div class="links"><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Wu_Learning_Occlusion-Robust_Vision_Transformers_for_Real-Time_UAV_Tracking_CVPR_2025_paper.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://arxiv.org/abs/2504.09228" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="https://github.com/wuyou3474/ORTrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C18" data-venue="IROS" class="paper with-figure">
+         <a class="figure" href="./pubImg/2025IROS_MambaNUT.jpg" data-detail-alt="Figure from MambaNUT: Nighttime UAV Tracking via Mamba-based Adaptive Curriculum Learning" aria-label="Enlarge figure for MambaNUT: Nighttime UAV Tracking via Mamba-based Adaptive Curriculum Learning">
+     <img src="./pubImg/2025IROS_MambaNUT.jpg" width="740" height="347" loading="lazy" alt="Figure from MambaNUT: Nighttime UAV Tracking via Mamba-based Adaptive Curriculum Learning">
+     <span class="ribbon">IROS 2025</span></a><div class="citation"><h3>MambaNUT: Nighttime UAV Tracking via Mamba-based Adaptive Curriculum Learning</h3><p class="venue">In Proceedings of IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 18864-18871, 2025.</p>
+         <p class="authors">You Wu, Xiangyang Yang, Xucheng Wang, Hengzhou Ye, <strong>Dan Zeng</strong>, Shuiwang Li</p><div class="links"><a href="https://arxiv.org/abs/2412.00626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>arXiv</a><a href="https://github.com/wuyou3474/MambaNUT" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+</section>
+<section class="year" id="y2024" aria-labelledby="year-2024"><h2 id="year-2024">2024</h2>
+<article id="J16" data-venue="IET IP" class="paper with-figure">
+         <a class="figure" href="publication-assets/hfh-face-detail.webp" data-detail-alt="Figure 9: original faces, semantic masks and results for edits to eyes, eyebrows, nose, mouth and face outline." aria-label="Enlarge figure for Face Super Resolution with a High Frequency Highway">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/hfh-face-motion.webp"><img src="publication-assets/hfh-face-still.webp" width="670" height="515" loading="lazy" alt="Semantic face priors and their super-resolution results, compared with the unedited faces for two subjects."></picture>
+     <span class="ribbon">IET IP 2024</span></a><div class="citation"><h3>Face Super Resolution with a High Frequency Highway</h3><p class="venue">IET Image Processing (IPR), 18(12), pp.3570-3586, 2024-07.</p>
+         <p class="authors"><strong>Dan Zeng</strong><sup>#*</sup>, Wen Jiang<sup>*</sup>, Xiao Yan, Weibao Fu, Qiaomu Shen, Raymond Veldhuis, Bo Tang</p><div class="links"><a href="https://www.danzeng.org/files/202IPR_H2F.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/danzeng1990/H2F-FaceSR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C17" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/freenet-pose-detail.webp" data-detail-alt="Figure 6(a): horse and canid examples with five joint layouts, from 17 to 24 joints, followed by ground truth." aria-label="Enlarge figure for Towards Labeling-free Fine-grained Animal Pose Estimation">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/freenet-pose-motion.webp"><img src="publication-assets/freenet-pose-still.webp" width="600" height="244" loading="lazy" alt="FreeNet pose estimates for a canid and a horse: the 17-joint layout is compared with layouts of 19, 20, 21, and 24 joints."></picture>
+     <span class="ribbon">ACM MM 2024</span></a><div class="citation"><h3>Towards Labeling-free Fine-grained Animal Pose Estimation</h3><p class="venue">In Proceedings of the 32nd ACM international conference on multimedia (MM 2024), pp. 2545-2553, 2024-10 (Melbourne, Australia).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Yu Zhu, Shuiwang Li, Qijun Zhao, Qiaomu Shen<sup>#</sup>, Bo Tang</p><div class="links"><a href="https://www.danzeng.org/files/2024MM_Freenet.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2024MM_Freenet_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2024mm_video.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-play"/></svg>Video</a><a href="https://github.com/yzrs/FreeNet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C16" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/genudc-fig3-comparison.webp" data-detail-alt="GenUDC Figure 3: shape generation at 64³ resolution, comparing IM-GAN, SDF-StyleGAN, MeshDiffusion, and GenUDC across five ShapeNet categories." aria-label="Enlarge figure for GenUDC: High Quality 3D Mesh Generation With Unsigned Dual Contouring Representation">
+     <img src="publication-assets/genudc-fig3-samples-thumb.webp" width="960" height="644" loading="lazy" alt="GenUDC meshes from Figure 3: a chair with curved arms, a car body, an airplane, and a writing desk.">
+     <span class="ribbon">ACM MM 2024</span></a><div class="citation"><h3>GenUDC: High Quality 3D Mesh Generation With Unsigned Dual Contouring Representation</h3><p class="venue">In Proceedings of the 32nd ACM international conference on multimedia (MM 2024), pp. 10862-10871, 2024-10 (Melbourne, Australia).</p>
+         <p class="authors">Ruowei Wang, Jiaqi Li, <strong>Dan Zeng</strong>, Xueqi Ma, Zixiang Xu, Jianwei Zhang, Qijun Zhao<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2024MM_GenUDC.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/TrepangCat/GenUDC" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J15" data-venue="TGRS" class="paper with-figure">
+         <a class="figure" href="./pubImg/2024TGRS.png" data-detail-alt="Figure from Learning Target-Aware Vision Transformers for Real-Time UAV Tracking" aria-label="Enlarge figure for Learning Target-Aware Vision Transformers for Real-Time UAV Tracking">
+     <img src="./pubImg/2024TGRS.png" width="951" height="577" loading="lazy" alt="Figure from Learning Target-Aware Vision Transformers for Real-Time UAV Tracking">
+     <span class="ribbon">TGRS 2024</span></a><div class="citation"><h3>Learning Target-Aware Vision Transformers for Real-Time UAV Tracking</h3><p class="venue">IEEE Transactions on Geoscience and Remote Sensing (TGRS), 62, 2024-06.</p>
+         <p class="authors">Shuiwang Li, Xiangyang Yang, Xucheng Wang, <strong>Dan Zeng</strong><sup>#</sup>, Hengzhou Ye, Qijun Zhao<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2024TGRS.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/xyyang317/TATrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J13" data-venue="JRTIP" class="paper with-figure">
+         <a class="figure" href="./pubImg/2024JRTIP.png" data-detail-alt="Figure from Enhancing UAV Tracking: A Focus on Discriminative Representations using Contrastive Instances" aria-label="Enlarge figure for Enhancing UAV Tracking: A Focus on Discriminative Representations using Contrastive Instances">
+     <img src="./pubImg/2024JRTIP.png" width="981" height="771" loading="lazy" alt="Figure from Enhancing UAV Tracking: A Focus on Discriminative Representations using Contrastive Instances">
+     <span class="ribbon">JRTIP 2024</span></a><div class="citation"><h3>Enhancing UAV Tracking: A Focus on Discriminative Representations using Contrastive Instances</h3><p class="venue">Journal of Real-Time Image Processing, 2024-04, 21(3), p.78.</p>
+         <p class="authors">Xucheng Wang, <strong>Dan Zeng</strong>, Yongxin Li, Mingliang Zou, Qijun Zhao, Shuiwang Li</p><div class="links"><a href="https://www.danzeng.org/files/2024JRTIP.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="J12" data-venue="TPAMI" class="paper with-figure">
+         <a class="figure" href="publication-assets/j12-hrf-figure5a.webp" data-detail-alt="Figure 5(a): HRF fundus photograph and eight vessel segmentation comparisons, including the authors’ result (Dice 78.29)." aria-label="Enlarge figure for Rethinking Dual-Stream Super-Resolution Semantic Learning in Medical Image Segmentation">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/j12-hrf-vessel-compare.webp"><img src="publication-assets/j12-hrf-vessel-still.webp" width="500" height="372" loading="lazy" alt="HRF retinal photograph and vessel segmentation from Figure 5(a). Yellow marks agreement with the reference, red marks predicted vessels only, and green marks reference vessels only."></picture>
+     <span class="ribbon">TPAMI 2024</span></a><div class="citation"><h3>Rethinking Dual-Stream Super-Resolution Semantic Learning in Medical Image Segmentation</h3><p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024</p>
+         <p class="authors">Zhongxi Qiu<sup>*</sup>, Yan Hu<sup>*#</sup>, Xiaoshan Chen, <strong>Dan Zeng</strong>, Qingyong Hu, Jiang Liu<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2023TPAMI.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://github.com/Qsingle/imed_vision" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J10" data-venue="IDA" class="paper with-figure">
+         <a class="figure" href="./pubImg/2023JCS.png" data-detail-alt="Figure from Robust Partial Face Recognition using Multi-label Attributes" aria-label="Enlarge figure for Robust Partial Face Recognition using Multi-label Attributes">
+     <img src="./pubImg/2023JCS.png" width="1039" height="361" loading="lazy" alt="Figure from Robust Partial Face Recognition using Multi-label Attributes">
+     <span class="ribbon">IDA 2024</span></a><div class="citation"><h3>Robust Partial Face Recognition using Multi-label Attributes</h3><p class="venue">Intelligent Data Analysis, 2024, 28(1), pp. 377–392</p>
+         <p class="authors">Gaoli Sang<sup>#</sup>, <strong>Dan Zeng</strong>, Chao Yan, Raymond Veldhuis, Luuk Spreeuwers</p><div class="links"><a href="https://www.danzeng.org/files/2023JCS.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a><a href="https://ris.utwente.nl/ws/portalfiles/portal/357562055/ida_2024_28-1_ida-28-1-ida227309_ida-28-ida227309.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2023" aria-labelledby="year-2023"><h2 id="year-2023">2023</h2>
+<article id="C15" data-venue="ACM MM" class="paper with-figure">
+         <a class="figure" href="publication-assets/animal-alignment-detail.webp" data-detail-alt="Figure 9: facial landmarks for four AnimalWeb examples, with all five models and ground truth." aria-label="Enlarge figure for Data-Scarce Animal Face Alignment via Bi-Directional Cross-Species Knowledge Transfer">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/animal-alignment-motion.webp"><img src="publication-assets/animal-alignment-still.webp" width="620" height="247" loading="lazy" alt="AnimalWeb face landmarks: comparisons between the baseline, Meta-CSKT, and ground truth across four animals with synchronized close-ups."></picture>
+     <span class="ribbon">ACM MM 2023</span></a><div class="citation"><h3>Data-Scarce Animal Face Alignment via Bi-Directional Cross-Species Knowledge Transfer</h3><p class="venue">In Proceedings of the 31st ACM International Conference on Multimedia (ACM MM), pp. 8475-8485, 2023-10 (Ottawa, Canada).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Shanchuan Hong, Shuiwang Li, Qiaomu Shen<sup>#</sup>, Bo Tang</p><div class="links"><a href="https://www.danzeng.org/files/2023MM.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2023MM_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2023MM_slides.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a><a href="https://www.danzeng.org/files/2023mm_video.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-play"/></svg>Video</a><a href="https://github.com/danzeng1990/Meta-CSKT" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C14" data-venue="ICCV" class="paper with-figure">
+         <a class="figure" href="./pubImg/2023ICCV.png" data-detail-alt="Figure from Adaptive and Background-Aware Vision Transformer for Real-Time UAV Tracking" aria-label="Enlarge figure for Adaptive and Background-Aware Vision Transformer for Real-Time UAV Tracking">
+     <img src="./pubImg/2023ICCV.png" width="623" height="365" loading="lazy" alt="Figure from Adaptive and Background-Aware Vision Transformer for Real-Time UAV Tracking">
+     <span class="ribbon">ICCV 2023</span></a><div class="citation"><h3>Adaptive and Background-Aware Vision Transformer for Real-Time UAV Tracking</h3><p class="venue">In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2023), pp. 13989-14000, 2023-10 (Paris, France).</p>
+         <p class="authors">Shuiwang Li, Yangxiang Yang, <strong>Dan Zeng</strong><sup>#</sup>, Xucheng Wang</p><div class="links"><a href="https://www.danzeng.org/files/2023ICCV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2023ICCV_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2023ICCV_slides.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a><a href="https://github.com/xyyang317/Aba-ViTrack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C13" data-venue="IJCAI" class="paper with-figure">
+         <a class="figure" href="./pubImg/2023IJCAI.png" data-detail-motion="publication-assets/attribute-bias-models-motion.webp" data-detail-alt="Figure 1 compares the target (17, female) with three 32× restorations. VQFR is labeled 48, male (+31 years), GFPGAN 57, male (+40), and GPEN 54, male (+37)." aria-label="Enlarge figure for Analyzing and Combating Attribute Bias for Face Restoration">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/attribute-bias-models-motion.webp"><img src="./pubImg/2023IJCAI.png" width="1846" height="1170" loading="lazy" alt="Figure 1 compares the target (17, female) with three 32× restorations. VQFR is labeled 48, male (+31 years), GFPGAN 57, male (+40), and GPEN 54, male (+37)."></picture>
+     <span class="ribbon">IJCAI 2023</span></a><div class="citation"><h3>Analyzing and Combating Attribute Bias for Face Restoration</h3><p class="venue">In Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence (IJCAI 2023), pp. 1151-1159, 2023-08 (Macao, China).</p>
+         <p class="authors">Zelin Li, <strong>Dan Zeng</strong><sup>#</sup>, Xiao Yan, Qiaomu Shen, Bo Tang</p><div class="links"><a href="https://www.danzeng.org/files/2023IJCAI.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2023IJCAI_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2023IJCAI_slides.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a><a href="https://github.com/Seeyn/DebiasFR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C11" data-venue="ICME" class="paper with-figure">
+         <a class="figure" href="./pubImg/2023ICME.png" data-detail-alt="Figure from Towards Discriminative Representations with Contrastive Instances for Real-Time UAV Tracking" aria-label="Enlarge figure for Towards Discriminative Representations with Contrastive Instances for Real-Time UAV Tracking">
+     <img src="./pubImg/2023ICME.png" width="889" height="437" loading="lazy" alt="Figure from Towards Discriminative Representations with Contrastive Instances for Real-Time UAV Tracking">
+     <span class="ribbon">ICME 2023</span></a><div class="citation"><h3>Towards Discriminative Representations with Contrastive Instances for Real-Time UAV Tracking</h3><p class="venue">In 2023 IEEE International Conference on Multimedia and Expo (ICME 2023), pp. 1349-1354, 2023-07 (Brisbane, Australia).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Mingliang Zou, Xucheng Wang, Shuiwang Li</p><div class="links"><a href="https://www.danzeng.org/files/2023ICME.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/DRCI2022/result" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-link"/></svg>Results</a></div></div></article>
+<article id="J11" data-venue="IET IP" class="paper with-figure">
+         <a class="figure" href="./pubImg/2023IPR_CSRNet.png" data-detail-alt="Figure from Cascaded Face Super-resolution with Shape and Identity Priors" aria-label="Enlarge figure for Cascaded Face Super-resolution with Shape and Identity Priors">
+     <img src="./pubImg/2023IPR_CSRNet.png" width="707" height="529" loading="lazy" alt="Figure from Cascaded Face Super-resolution with Shape and Identity Priors">
+     <span class="ribbon">IET IP 2023</span></a><div class="citation"><h3>Cascaded Face Super-resolution with Shape and Identity Priors</h3><p class="venue">IET Image Processing, 17(11), pp.3309-3322, 2023-06.</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Zelin Li, Xiao Yan, Wen Jiang, Xinshao Wang, Jiang Liu, Bo Tang<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2023IPR_CSRNet.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/AnonymousExplorer/CSRNet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+</section>
+<section class="year" id="y2022" aria-labelledby="year-2022"><h2 id="year-2022">2022</h2>
+<article id="C10" data-venue="CVPR" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022CVPR.png" data-detail-motion="publication-assets/face2exp-theta-motion.webp" data-detail-alt="Figure 2: four histograms show balanced FER feedback across successive theta updates in the adaptation network." aria-label="Enlarge figure for Face2Exp: Combating Data Biases for Facial Expression Recognition">
+     <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/face2exp-theta-motion.webp"><img src="./pubImg/2022CVPR.png" width="1625" height="1077" loading="lazy" alt="Figure 2: four histograms show balanced FER feedback across successive theta updates in the adaptation network."></picture>
+     <span class="ribbon">CVPR 2022</span></a><div class="citation"><div class="marked-title"><h3>Face2Exp: Combating Data Biases for Facial Expression Recognition</h3> <a class="citation-milestone" href="https://openalex.org/W4312823769" aria-label="204 citations in OpenAlex as of 3 Dec 2026" title="204 citations in OpenAlex as of 3 Dec 2026" target="_blank" rel="noopener"><span aria-hidden="true">★</span> 200+</a></div><p class="venue">In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022), pp. 20291-20300, 2022-06 (New Orleans, USA).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Zhiyuan Lin, Xiao Yan, Yuting Liu, Fei Wang, Bo Tang<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2022CVPR.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2022CVPR_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2022CVPR_slides.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a><a href="https://www.danzeng.org/files/2024cvpr_video.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-play"/></svg>Video</a><a href="https://github.com/danzeng1990/Face2Exp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C9" data-venue="ICME" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022ICME.png" data-detail-alt="Figure from Rank-based Filter Pruning for Real-time UAV Tracking" aria-label="Enlarge figure for Rank-based Filter Pruning for Real-time UAV Tracking">
+     <img src="./pubImg/2022ICME.png" width="1429" height="715" loading="lazy" alt="Figure from Rank-based Filter Pruning for Real-time UAV Tracking">
+     <span class="ribbon">ICME 2022</span></a><div class="citation"><h3>Rank-based Filter Pruning for Real-time UAV Tracking</h3><p class="venue">2022 IEEE International Conference on Multimedia and Expo (ICME 2022), pp. 01-06, 2022-07 (Taipei, Taiwan, China).</p>
+         <p class="authors">Xucheng Wang<sup>*</sup>, <strong>Dan Zeng</strong><sup>*</sup>, Qijun Zhao, Shuiwang Li<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2022ICME.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/P-SiamFCpp/P-SiamFCppp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C8" data-venue="PRCV" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022PRCV.png" data-detail-alt="Figure from SuperVessel: Segmenting High-resolution Vessel from Low-resolution Retinal Image" aria-label="Enlarge figure for SuperVessel: Segmenting High-resolution Vessel from Low-resolution Retinal Image">
+     <img src="./pubImg/2022PRCV.png" width="1101" height="554" loading="lazy" alt="Figure from SuperVessel: Segmenting High-resolution Vessel from Low-resolution Retinal Image">
+     <span class="ribbon">PRCV 2022</span></a><div class="citation"><h3>SuperVessel: Segmenting High-resolution Vessel from Low-resolution Retinal Image</h3><p class="venue">In Chinese Conference on Pattern Recognition and Computer Vision (PRCV 2022), pp. 178-190, 2022-10 (Shenzhen, China).</p>
+         <p class="authors">Yan Hu<sup>#</sup>, Zhongxi Qiu, <strong>Dan Zeng</strong>, Li Jiang, Chen Lin, Jiang Liu</p><div class="links"><a href="https://www.danzeng.org/files/2022PRCV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/Qsingle/Megvision" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="C7" data-venue="FSDM" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022FSDM.png" data-detail-alt="Figure from Efficiency and Precision Trade-offs in UAV Tracking with Filter Pruning and Dynamic Channel Weighting" aria-label="Enlarge figure for Efficiency and Precision Trade-offs in UAV Tracking with Filter Pruning and Dynamic Channel Weighting">
+     <img src="./pubImg/2022FSDM.png" width="561" height="319" loading="lazy" alt="Figure from Efficiency and Precision Trade-offs in UAV Tracking with Filter Pruning and Dynamic Channel Weighting">
+     <span class="ribbon">FSDM 2022</span></a><div class="citation"><h3>Efficiency and Precision Trade-offs in UAV Tracking with Filter Pruning and Dynamic Channel Weighting</h3><p class="venue">In FSDM, pp. 265-273, 2022-11 (Xiamen, China).</p>
+         <p class="authors">Pengzhi Zhong<sup>*</sup>, <strong>Dan Zeng</strong><sup>*</sup>, Xucheng Wang, Shuiwang Li<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2022FSDM.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="C6" data-venue="ACML" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022ACML.png" data-detail-alt="Figure from Learning Disentangled Representation in Pruning for real-time UAV Tracking" aria-label="Enlarge figure for Learning Disentangled Representation in Pruning for real-time UAV Tracking">
+     <img src="./pubImg/2022ACML.png" width="973" height="449" loading="lazy" alt="Figure from Learning Disentangled Representation in Pruning for real-time UAV Tracking">
+     <span class="ribbon">ACML 2022</span></a><div class="citation"><h3>Learning Disentangled Representation in Pruning for real-time UAV Tracking</h3><p class="venue">In Asian Conference on Machine Learning, pp. 690-705, 2022-12 (Hyderabad, India).</p>
+         <p class="authors">Siyu Ma, Yuting Liu, <strong>Dan Zeng</strong>, Yaxin Liao, Xiaoyu Xu, Shuiwang Li</p><div class="links"><a href="https://www.danzeng.org/files/2022ACML.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="J9" data-venue="Neurocomputing" class="paper with-figure">
+         <a class="figure" href="./pubImg/2022Neurocomputing.png" data-detail-alt="Figure from Combating Spatial Redundancy with Spectral Norm Attention in Convolutional Learners" aria-label="Enlarge figure for Combating Spatial Redundancy with Spectral Norm Attention in Convolutional Learners">
+     <img src="./pubImg/2022Neurocomputing.png" width="637" height="303" loading="lazy" alt="Figure from Combating Spatial Redundancy with Spectral Norm Attention in Convolutional Learners">
+     <span class="ribbon">Neurocomputing 2022</span></a><div class="citation"><h3>Combating Spatial Redundancy with Spectral Norm Attention in Convolutional Learners</h3><p class="venue">Neurocomputing, 511, pp.105-116, 2022-10.</p>
+         <p class="authors">Jiansheng Fang, <strong>Dan Zeng</strong>, Xiao Yan, Yubing Zhang, Hongbo Liu, Bo Tang, Ming Yang, Jiang Liu<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2022Neurocomputing.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2021" aria-labelledby="year-2021"><h2 id="year-2021">2021</h2>
+<article id="J8" data-venue="JBHI" class="paper with-figure">
+         <a class="figure" href="./pubImg/2021JBHI.png" data-detail-alt="Figure from Combating Ambiguity for hash-code Learning in Medical Instance Retrieval" aria-label="Enlarge figure for Combating Ambiguity for hash-code Learning in Medical Instance Retrieval">
+     <img src="./pubImg/2021JBHI.png" width="823" height="421" loading="lazy" alt="Figure from Combating Ambiguity for hash-code Learning in Medical Instance Retrieval">
+     <span class="ribbon">JBHI 2021</span></a><div class="citation"><h3>Combating Ambiguity for hash-code Learning in Medical Instance Retrieval</h3><p class="venue">IEEE Journal of Biomedical and Health Informatics, 25(10), pp.3943-3954, 2021-05.</p>
+         <p class="authors">Jiansheng Fang, Huazhu Fu, <strong>Dan Zeng</strong>, Xiao Yan, Yuguang Yan, Jiang Liu<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2021JBHI.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://github.com/fjssharpsword/YNet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-code"/></svg>Code</a></div></div></article>
+<article id="J7" data-venue="IET BMT" class="paper with-figure">
+         <a class="figure" href="./pubImg/2021BME.png" data-detail-alt="Figure from Occlusion Invariant Face Recognition Using Simultaneous Segmentation" aria-label="Enlarge figure for Occlusion Invariant Face Recognition Using Simultaneous Segmentation">
+     <img src="./pubImg/2021BME.png" width="1093" height="643" loading="lazy" alt="Figure from Occlusion Invariant Face Recognition Using Simultaneous Segmentation">
+     <span class="ribbon">IET BMT 2021</span></a><div class="citation"><h3>Occlusion Invariant Face Recognition Using Simultaneous Segmentation</h3><p class="venue">IET biometrics, 10(6), pp.679-691, 2021-04.</p>
+         <p class="authors"><strong>Dan Zeng</strong><sup>#</sup>, Raymond Veldhuis, Luuk Spreeuwers, Richard Arendsen</p><div class="links"><a href="https://www.danzeng.org/files/2021BME.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="J6" data-venue="IET BMT" class="paper with-figure">
+         <a class="figure" href="./pubImg/2021Survey.png" data-detail-alt="Figure from A Survey of Face Recognition Techniques under Occlusion" aria-label="Enlarge figure for A Survey of Face Recognition Techniques under Occlusion">
+     <img src="./pubImg/2021Survey.png" width="941" height="743" loading="lazy" alt="Figure from A Survey of Face Recognition Techniques under Occlusion">
+     <span class="ribbon">IET BMT 2021</span></a><div class="citation"><h3>A Survey of Face Recognition Techniques under Occlusion</h3><p class="venue">IET biometrics, 10(6), pp.581-606, 2021-04.</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Raymond Veldhuis<sup>#</sup>, Luuk Spreeuwers</p><div class="links"><a href="https://www.danzeng.org/files/2021Survey.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2020" aria-labelledby="year-2020"><h2 id="year-2020">2020</h2>
+<article id="J5" data-venue="TPAMI" class="paper with-figure">
+         <a class="figure" href="./pubImg/2020TPAMI.png" data-detail-alt="Figure from Joint Face Alignment and 3D Face Reconstruction with Application to Face Recognition" aria-label="Enlarge figure for Joint Face Alignment and 3D Face Reconstruction with Application to Face Recognition">
+     <img src="./pubImg/2020TPAMI.png" width="651" height="447" loading="lazy" alt="Figure from Joint Face Alignment and 3D Face Reconstruction with Application to Face Recognition">
+     <span class="ribbon">TPAMI 2020</span></a><div class="citation"><h3>Joint Face Alignment and 3D Face Reconstruction with Application to Face Recognition</h3><p class="venue">IEEE transactions on pattern analysis and machine intelligence, 42(3), pp.664-678, 2020-03.</p>
+         <p class="authors">Feng Liu, Qijun Zhao<sup>#</sup>, Xiaoming Liu, <strong>Dan Zeng</strong></p><div class="links"><a href="https://www.danzeng.org/files/2020TPAMI.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2019" aria-labelledby="year-2019"><h2 id="year-2019">2019</h2>
+<article id="C5" data-venue="ICB" class="paper with-figure">
+         <a class="figure" href="./pubImg/2019ICB.png" data-detail-alt="Figure from Likelihood Ratio based Loss to fine-tune CNNs for Very Low Resolution Face Verification" aria-label="Enlarge figure for Likelihood Ratio based Loss to fine-tune CNNs for Very Low Resolution Face Verification">
+     <img src="./pubImg/2019ICB.png" width="631" height="399" loading="lazy" alt="Figure from Likelihood Ratio based Loss to fine-tune CNNs for Very Low Resolution Face Verification">
+     <span class="ribbon">ICB 2019</span></a><div class="citation"><h3>Likelihood Ratio based Loss to fine-tune CNNs for Very Low Resolution Face Verification</h3><p class="venue">In 2019 International Conference on Biometrics (ICB 2019, Oral), pp.1-8, 2019-06 (Crete, Greece).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Raymond Veldhuis, Luuk Spreeuwers, Qijun Zhao</p><div class="links"><a href="https://www.danzeng.org/files/2019ICB.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2019ICB_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2019ICB_slides.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a></div></div></article>
+<article id="J4" data-venue="IET IP" class="paper with-figure">
+         <a class="figure" href="./pubImg/2019IPR.png" data-detail-alt="Figure from Combined Training Strategy for Low-resolution Face Recognition with Limited Application Specific Data" aria-label="Enlarge figure for Combined Training Strategy for Low-resolution Face Recognition with Limited Application Specific Data">
+     <img src="./pubImg/2019IPR.png" width="663" height="385" loading="lazy" alt="Figure from Combined Training Strategy for Low-resolution Face Recognition with Limited Application Specific Data">
+     <span class="ribbon">IET IP 2019</span></a><div class="citation"><h3>Combined Training Strategy for Low-resolution Face Recognition with Limited Application Specific Data</h3><p class="venue">IET Image Processing, 13(10), pp.1790-1796, 2019-08.</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Luuk Spreeuwers, Raymond Veldhuis, Qijun Zhao</p><div class="links"><a href="https://www.danzeng.org/files/2019IPR.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2018" aria-labelledby="year-2018"><h2 id="year-2018">2018</h2>
+<article id="C4" data-venue="CVPR" class="paper with-figure">
+         <a class="figure" href="./pubImg/2018CVPR.png" data-detail-alt="Figure from Disentangling Features in 3D Face Shapes for Joint Face Reconstruction and Recognition" aria-label="Enlarge figure for Disentangling Features in 3D Face Shapes for Joint Face Reconstruction and Recognition">
+     <img src="./pubImg/2018CVPR.png" width="629" height="395" loading="lazy" alt="Figure from Disentangling Features in 3D Face Shapes for Joint Face Reconstruction and Recognition">
+     <span class="ribbon">CVPR 2018</span></a><div class="citation"><h3>Disentangling Features in 3D Face Shapes for Joint Face Reconstruction and Recognition</h3><p class="venue">In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2018), pp. 5216-5225, 2018-06 (Salt Lake City, USA).</p>
+         <p class="authors">Feng Liu, Ronghang Zhu, <strong>Dan Zeng</strong>, Qijun Zhao<sup>#</sup>, Xiaoming Liu</p><div class="links"><a href="https://www.danzeng.org/files/2018CVPR.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2018CVPR_supple.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Supplement</a></div></div></article>
+</section>
+<section class="year" id="y2017" aria-labelledby="year-2017"><h2 id="year-2017">2017</h2>
+<article id="J3" data-venue="FITEE" class="paper with-figure">
+         <a class="figure" href="./pubImg/2017FoITEE.png" data-detail-alt="Figure from On 3D face reconstruction via cascaded regression in shape space" aria-label="Enlarge figure for On 3D face reconstruction via cascaded regression in shape space">
+     <img src="./pubImg/2017FoITEE.png" width="571" height="389" loading="lazy" alt="Figure from On 3D face reconstruction via cascaded regression in shape space">
+     <span class="ribbon">FITEE 2017</span></a><div class="citation"><h3>On 3D face reconstruction via cascaded regression in shape space</h3><p class="venue">Frontiers of Information Technology &amp; Electronic Engineering, 2017, 18(12), pp. 1978–1990</p>
+         <p class="authors">Feng Liu, <strong>Dan Zeng</strong>, Jing Li, Qijun Zhao<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2017FoITEE.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="J2" data-venue="IVC" class="paper with-figure">
+         <a class="figure" href="./pubImg/2017IVC.png" data-detail-alt="Figure from Examplar Coherent 3D Face Reconstruction from Forensic Mugshot Database" aria-label="Enlarge figure for Examplar Coherent 3D Face Reconstruction from Forensic Mugshot Database">
+     <img src="./pubImg/2017IVC.png" width="1221" height="533" loading="lazy" alt="Figure from Examplar Coherent 3D Face Reconstruction from Forensic Mugshot Database">
+     <span class="ribbon">IVC 2017</span></a><div class="citation"><h3>Examplar Coherent 3D Face Reconstruction from Forensic Mugshot Database</h3><p class="venue">Image and Vision Computing, 58, pp.193-203, 2017-02.</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Qijun Zhao, Shuqin Long, Jing Li<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2017IVC.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2016" aria-labelledby="year-2016"><h2 id="year-2016">2016</h2>
+<article id="C3" data-venue="ECCV" class="paper with-figure">
+         <a class="figure" href="./pubImg/2016ECCV.png" data-detail-alt="Figure from Joint Face Alignment and 3D Face Reconstruction" aria-label="Enlarge figure for Joint Face Alignment and 3D Face Reconstruction">
+     <img src="./pubImg/2016ECCV.png" width="815" height="327" loading="lazy" alt="Figure from Joint Face Alignment and 3D Face Reconstruction">
+     <span class="ribbon">ECCV 2016</span></a><div class="citation"><h3>Joint Face Alignment and 3D Face Reconstruction</h3><p class="venue">In Computer Vision–ECCV 2016: 14th European Conference (ECCV 2016), pp. 545-560, 2016-10 (Amsterdam, the Netherlands).</p>
+         <p class="authors">Feng Liu, <strong>Dan Zeng</strong>, Qijun Zhao<sup>#</sup>, Xiaoming Liu</p><div class="links"><a href="https://www.danzeng.org/files/2016ECCV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+<article id="C2" data-venue="ICB" class="paper with-figure">
+         <a class="figure" href="./pubImg/2016ICB.png" data-detail-alt="Figure from Towards resolution invariant face recognition in uncontrolled scenarios" aria-label="Enlarge figure for Towards resolution invariant face recognition in uncontrolled scenarios">
+     <img src="./pubImg/2016ICB.png" width="469" height="397" loading="lazy" alt="Figure from Towards resolution invariant face recognition in uncontrolled scenarios">
+     <span class="ribbon">ICB 2016</span></a><div class="citation"><h3>Towards resolution invariant face recognition in uncontrolled scenarios</h3><p class="venue">In 2016 International conference on biometrics (ICB 2016), pp. 1-8, 2016-10 (Halmstad, Sweden).</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Hu Chen, Qijun Zhao</p><div class="links"><a href="https://www.danzeng.org/files/2016ICB.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a><a href="https://www.danzeng.org/files/2016ICB_poster.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Poster</a><a href="https://www.danzeng.org/files/2016ICB_Spotlight.ppt" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>Slides</a></div></div></article>
+<article id="J1" data-venue="JOSK" class="paper with-figure">
+         <a class="figure" href="./pubImg/2016JOSK.png" data-detail-alt="Figure from A Novel Approach to Mugshot Based Arbitrary View Face Recognition" aria-label="Enlarge figure for A Novel Approach to Mugshot Based Arbitrary View Face Recognition">
+     <img src="./pubImg/2016JOSK.png" width="635" height="223" loading="lazy" alt="Figure from A Novel Approach to Mugshot Based Arbitrary View Face Recognition">
+     <span class="ribbon">JOSK 2016</span></a><div class="citation"><h3>A Novel Approach to Mugshot Based Arbitrary View Face Recognition</h3><p class="venue">Journal of the Optical Society of Korea, 20(2), pp. 239-244, 2016-04.</p>
+         <p class="authors"><strong>Dan Zeng</strong>, Shuqin Long, Jing Li, Qijun Zhao<sup>#</sup></p><div class="links"><a href="https://www.danzeng.org/files/2016JOSK.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section>
+<section class="year" id="y2015" aria-labelledby="year-2015"><h2 id="year-2015">2015</h2>
+<article id="C1" data-venue="ICB" class="paper with-figure">
+         <a class="figure" href="./pubImg/2015ICB.png" data-detail-alt="Figure from Example based 3D Face Reconstruction from Uncalibrated Frontal and Profile Images" aria-label="Enlarge figure for Example based 3D Face Reconstruction from Uncalibrated Frontal and Profile Images">
+     <img src="./pubImg/2015ICB.png" width="629" height="355" loading="lazy" alt="Figure from Example based 3D Face Reconstruction from Uncalibrated Frontal and Profile Images">
+     <span class="ribbon">ICB 2015</span></a><div class="citation"><h3>Example based 3D Face Reconstruction from Uncalibrated Frontal and Profile Images</h3><p class="venue">In 2015 International conference on biometrics (ICB 2015), pp. 193-200, 2015-05 (Phuket, Thailand).</p>
+         <p class="authors">Jing Li, Shuqin Long, <strong>Dan Zeng</strong>, Qijun Zhao</p><div class="links"><a href="https://www.danzeng.org/files/2015ICB.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-paper"/></svg>PDF</a></div></div></article>
+</section></main>
+<footer><div class="wrap"><span>Dan Zeng</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="detailTitle"><div class="modal-bar"><p id="detailTitle"></p><button type="button" autofocus>Close</button></div><picture><source media="(prefers-reduced-motion: no-preference)"><img alt=""></picture></dialog>
+<script>
+const dialog=document.querySelector('dialog');
+if(typeof dialog.showModal==='function'){
+ let trigger;
+ document.querySelectorAll('.figure').forEach(link=>link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();trigger=link;
+   const image=dialog.querySelector('img');
+   const motion=dialog.querySelector('source');
+   if(link.dataset.detailMotion)motion.srcset=link.dataset.detailMotion;
+   else motion.removeAttribute('srcset');
+   image.src=link.href;
+   image.alt=link.dataset.detailAlt || link.querySelector('img').alt;
+   document.querySelector('#detailTitle').textContent=link.closest('article').querySelector('h3').textContent;
+   dialog.showModal();
+ }));
+ dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
+}
+</script></body></html>

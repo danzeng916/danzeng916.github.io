@@ -15,6 +15,49 @@
     <link href="css/slidefolio.css" rel="stylesheet">
     <link href="css/own.css" rel="stylesheet">
     <link href="css/experience.css" rel="stylesheet">
+<style>
+#about .lab-recruitment {
+    scroll-margin-top: 3.8rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 1.15rem clamp(1rem, 2.2vw, 1.55rem);
+    border: 1px solid #e9cba8;
+    border-left: 3px solid #b48145;
+    background: #f5dcc0;
+    color: #302f2c;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.lab-recruitment .fa-bullhorn {
+    margin-inline-end: .35em;
+}
+
+.recruitment-language p {
+    margin: 0;
+}
+
+.recruitment-language + .recruitment-language {
+    margin-top: .85rem;
+}
+
+.recruitment-language[lang="zh-CN"] {
+    font: .95rem/1.75 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.lab-recruitment a {
+    color: #654812;
+    text-underline-offset: .16em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575px) {
+    #about .lab-recruitment {
+        padding: .9rem .9rem 1rem;
+    }
+}
+
+</style>
 </head>
 <body>
 <!-- Header Area -->
@@ -68,7 +111,7 @@
                     <h2 class="head-title" style="font-size: 32px">Dan Zeng</h2>
                 </div>
                 <div class="gray head-context">
-                    Computer Vision, Artificial Intelligence<br>
+                    Computer Vision<br>
                     AIGC (Image&Video) <br>
                     3D Pose Presentation (Embodied Intelligence)<br>
                     AI-assisted Downstream Tasks
@@ -114,22 +157,20 @@
                     Sun Yat-sen University (SYSU) Zhuhai Campus. I lead BRL, the Visual Reconstruction and Learning Lab (视觉重建与学习实验室). Our group at Sun Yat-sen University (SYSU) studies image and video restoration, generation, and editing, 
                     as well as 3D pose estimation for embodied AI. We also explore AI applications, including AI+Ocean and AI4Healthcare.
                 </p>
-                <div class="advertise">
-                    <div style="padding: 15px"><i class="fa-solid fa-bullhorn" style="margin-right: 10px"></i> We welcome undergraduates year-round from SYSU (years 1–4) and other universities (years 1–3). 
-                        Applicants should commit to at least one year or see a project through to completion. We offer research stipends for outstanding work. Interested students can reach me via WeCom (企业微信) or email.
-
-                        欢迎中山大学大一至大四的本科生申请，也欢迎其他高校大一至大三的同学申请。希望你能在组内持续开展至少一年的科研工作，或完整参与并完成一项研究课题。课题组为表现优秀的本科生提供科研补助。如果你想了解我们的研究，
-                        或有兴趣加入，欢迎通过企业微信或邮件与我联系。
-
-                        <br><br>We are
-                        looking for self-motivated Ph.D., M.phil., RAs and Visiting Interns to be part of our team. If you're interested, pls drop me an email (zengd8@mail.sysu.edu.cn).
+                <section id="recruitment" class="lab-recruitment" aria-label="Research opportunities">
+                    <div class="recruitment-language" lang="en">
+                        <p><i class="fas fa-bullhorn" aria-hidden="true"></i> We welcome undergraduates in years 1–4 at SYSU and other universities. Students should be able to spend at least a year in the lab or complete a full research project. Research stipends are available for outstanding work.</p>
                     </div>
+                    <div class="recruitment-language" lang="zh-CN">
+                        <p>课题组欢迎中山大学及其他高校大一到大四的优秀同学加入（参与形式不限于大创项目和毕业设计）！本科生需能在组内开展至少一年的科研，或完成一个完整的研究项目。表现优秀者可获科研补助。</p>
+                    </div>
+                    <div class="recruitment-language" lang="en">
+                        <p>We are looking for self-motivated Ph.D., M.phil., RAs and Visiting Interns to be part of our team. If you're interested, pls drop me an email (<a href="mailto:zengd8@mail.sysu.edu.cn">zengd8@mail.sysu.edu.cn</a>).</p>
+                    </div>
+                </section>
 
-                </div>
                 <p class="text-justify goal" style="text-align: justify;">
-                    As a computer vision and artificial intelligence researcher, my research is motivated by a desire to enable
-                    intelligent perception and understanding, as well as high-quality restoration, generation, and editing
-                    of images and videos in complex scenarios. My research lies in:                  
+                    My current research lies in:                  
                     <strong>1) Image/Video AIGC:</strong> restoration, generation, editing, and reasoning, with applications
                     to AI4Biometrics, AI4Culture, and EmoT2V;
                     <strong>2) 2D/3D Pose Representation and Estimation:</strong> CAPE, 3D HPE, motion synthesis, and editing; 
@@ -150,7 +191,7 @@
                     <a href="https://people.utwente.nl/r.n.j.veldhuis">Prof. Raymond Veldhuis</a>
                     and
                     <a href="https://people.utwente.nl/l.j.spreeuwers">Assoc. Prof. Luuk Spreeuwers. </a>
-                   
+                     At <abbr title="Southern University of Science and Technology">SUSTech</abbr> (2020–2024), I advanced from research assistant professor to research associate professor in the <abbr title="Computer Science and Engineering">CSE</abbr> department.
                 </p>
             </div>
 
@@ -216,58 +257,159 @@
     </div>
 </div>
 
-<div class="header main_context grey-background " style="padding-top: 15px">
+<div id="research" role="region" tabindex="-1" aria-labelledby="research-heading" class="header main_context grey-background " style="padding-top: 15px; scroll-margin-top: 50px">
     <div class="container ">
         <div class="row justify-content-center ">
             <div class="col-md-9">
                 <div class="row  justify-content-center ">
-                    <span class="section-title">Research Interests</span>
+                    <span class="section-title" id="research-heading">Research Interests</span>
                 </div>
-                <div class="row justify-content-center" style="text-align: center">
-                    <div class="col-md-4">
-                        <div class="service-item" style="background-image: url('img/research_interests_im_perception.png');
-                                background-size: cover; background-position: center;" onclick="filterDivs('llm')">
-                            <div class="direction-title">
-                                <!--                                <i class="fa-solid fa-face-smile fa-1x"></i>-->
-                                <span> LQ Image Perception</span>
-                            </div>
-                            <div class="direction-description">
-                                High fidelity low-resolution image restoration and understanding in complex surveillance
-                                scenarios is critical to enhancing the intelligence level of public safety.
-                            </div>
-                        </div>
+                <div id="research-interests-grid"><template shadowrootmode="open"><style>
+*{box-sizing:border-box}
+:host{color-scheme:light;font:16px/1.4 "Segoe UI",Arial,sans-serif;color:#203239;background:#f6f6f3}
+body{margin:0}
+main{--gap:clamp(12px,1.25vw,20px);container-type:inline-size;max-width:1430px;margin:auto;padding:clamp(20px,2.7vw,42px) clamp(14px,3.6vw,56px)}
+h1,h2,h3,h4,p,figure{margin:0}
+h1{margin-bottom:20px;font:500 clamp(30px,3.1vw,47px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.group{min-width:0;background:#fff;border:1px solid #9eafb0}
+.group-heading{display:flex;align-items:center;min-width:0;padding:10px 8px;background:#eef2ef;border-bottom:1px solid #bdcac8;font:600 clamp(15px,1.55cqi,19px)/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:-.032em}
+.keep-together{white-space:nowrap}
+.aigc{margin-bottom:var(--gap)}.aigc .group-heading{background:#e6eeeb}
+.tracks,.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+.lower{grid-template-rows:auto auto;padding:0 1px}.lower>.group{display:grid;grid-template-rows:subgrid;grid-row:span 2;margin-inline:-1px}.applications{grid-column:span 2}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+.tracks{grid-template-rows:auto auto}.tracks>.tile{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+.tile,.titlebar,.direction-body,.topic-body,.film-case{min-width:0}
+.direction-body,.topic-body{position:relative}.tracks .topic-body{display:grid;align-content:stretch}
+.titlebar{display:flex;align-items:center;min-height:38px;padding:6px 12px}
+.titlebar h3{font:600 clamp(15px,1.17vw,20px)/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
+.media{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f4f4ef}
+.media>img,.scans img,.film-art,.film-art img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.tracks .media{aspect-ratio:1.53}.media img{color:#1c363d}
+.film-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#c8d4d0}
+.film-case{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:#f1f5f2}
+.film-case h4{padding:4px 7px 5px;border-block:1px solid #d7e1dc;font:600 clamp(12px,1.04vw,16px)/1.25 "Segoe UI","Microsoft YaHei",sans-serif}
+.film-case h4 span{display:block;margin-top:1px;color:#405f63;font:400 clamp(10px,.87vw,14px)/1.25 "Segoe UI","Microsoft YaHei",sans-serif}
+.film-art{min-width:0;min-height:0;background:#1b3034}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;background:#fff}
+.scans figure{position:relative;min-height:0;background:#090909}.scans figure:nth-child(even){background:#fff}
+.scans figcaption{position:absolute;left:5px;bottom:4px;padding:1px 5px;border-radius:2px;background:#152b2eeb;color:#fff;font-size:clamp(10px,.83vw,14px);font-weight:650}
+.direction-description,.topic-description{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;padding:10px clamp(12px,2.3vw,36px);pointer-events:none;opacity:0;background:rgba(157,157,157,.9);color:white;text-align:center;transition:opacity .18s ease-out}
+.direction-description{z-index:2}
+.direction-description span,.topic-description span{max-width:60ch;font:600 clamp(15px,1.25vw,20px)/1.4 "Segoe UI",Arial,sans-serif;text-shadow:0 1px 2px #292929,0 0 1px #252525}
+[data-peek]:focus-visible{outline:2px solid #387382;outline-offset:-2px}
+:where(main:not([data-touch])) :where(.group-heading:focus-visible)+.direction-body>.direction-description,
+:where(main:not([data-touch])) :where(.tile[data-peek]:focus-visible) .topic-description{opacity:1}
+@media(hover:hover){
+ :where(main:not([data-keyboard]):has(.group-heading:hover,.tile[data-peek]:hover,[data-direction="pose"]>.direction-body:hover)) :where(.group-heading:focus-visible)+.direction-body>.direction-description,
+ :where(main:not([data-keyboard]):has(.group-heading:hover,.tile[data-peek]:hover,[data-direction="pose"]>.direction-body:hover)) :where(.tile[data-peek]:focus-visible) .topic-description{opacity:0}
+ :where(main:not([data-touch],[data-keyboard])) :where(.group-heading:hover)+.direction-body>.direction-description,
+ :where(main:not([data-touch],[data-keyboard])) :where([data-direction="pose"])>.direction-body:hover>.direction-description,
+ :where(main:not([data-touch],[data-keyboard])) :where(.tile[data-peek]:hover) .topic-description{opacity:1}
+}
+:where(main[data-touch]) [data-touch-open]>.direction-body>.direction-description,
+:where(main[data-touch]) .tile[data-touch-open] .topic-description{opacity:1}
+@container research-grid (max-width:780px){
+ main{max-width:660px;padding-top:20px}h1{margin-bottom:14px}
+ .tracks,.tracks>.tile,.lower,.lower>.group{display:block}.lower{padding:0}.lower>.group{margin:0}.lower>.group+.group{margin-top:var(--gap)}
+ .tracks>.tile+.tile{border-top:1px solid #ccd8d5}.group-heading{font-size:17px}
+ .tracks .media:not(.film-pair){aspect-ratio:16/9}.film-pair.media{aspect-ratio:auto}
+ .film-art{aspect-ratio:214/241;height:auto}.pair{column-gap:6px}
+}
+@container research-grid (max-width:540px){
+ .pair{display:block}.pair>.tile+.tile{border-top:1px solid #ccd8d5}
+}
+@container research-grid (max-width:420px){
+ .film-pair{grid-template-columns:1fr 1fr}
+ .film-case h4{min-height:36px}.film-art{aspect-ratio:214/241}
+}
+@media(prefers-reduced-motion:reduce){.direction-description,.topic-description{transition:none}}
 
-                    </div>
+:host{display:block;width:100%;min-width:0;container:research-grid/inline-size;background:transparent;text-align:left;direction:ltr}
+main{width:100%;max-width:none;margin:0;padding:0}
+</style><main>
 
-                    <div class="col-md-4">
-                        <div class="service-item" style="background-image: url('img/research_AIGC4Biometrics.png');
-                                background-size: cover; background-position: center;" onclick="filterDivs('llm')">
-                            <div class="direction-title">
-                                <!--                                <i class="fa-solid fa-network-wired fa-1x"></i>-->
-                                <span>AIGC for Biometrics</span>
-                            </div>
-                            <div class="direction-description justify-content-center">
-                                Emerging AI technologies can be used to revolutionize the human perception and understanding.
-                                In particular, combining AIGC with LLMs can reduce the need for
-                                labeling and protect privacy.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-item" style="background-image: url('img/research_interests_oceanai.png');
-                         background-size: cover; background-position: center;" onclick="filterDivs('animal')">
-                            <div class="direction-title">
-                                <!--                                <i class="fa-solid fa-hippo fa-1x"></i>-->
-                                <span>Ocean-AI</span>
-                            </div>
-                            <div class="direction-description">
-                                As the depth of water increases, different light components disappear
-                                in sequence, underwater image enhancement and low-light image enhancement are useful to
-                                facilitate the intelligent visual perception of AUV.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<section class="group aigc" data-direction="aigc" aria-labelledby="aigc-title">
+ <h2 class="group-heading" id="aigc-title" tabindex="0" data-peek aria-describedby="about-aigc">AIGC (Image&amp;Video)</h2>
+ <div class="direction-body"><div class="tracks">
+  <article class="tile" data-topic="restoration" tabindex="0" data-peek aria-labelledby="title-restoration" aria-describedby="about-restoration">
+   <div class="titlebar"><h3 id="title-restoration">Face Restoration</h3></div>
+   <div class="topic-body"><figure class="media"><img data-file="face-restoration.png" src="research-media/face-restoration.png" alt="GeoMAR side-by-side comparison of the low-resolution input and restored face, with enlarged eye details."></figure>
+    <p class="topic-description" id="about-restoration"><span>AI4Biometrics: support security</span></p></div>
+  </article>
+  <article class="tile" data-topic="cultural" tabindex="0" data-peek aria-labelledby="title-cultural" aria-describedby="about-cultural">
+   <div class="titlebar"><h3 id="title-cultural">Image Editing</h3></div>
+   <div class="topic-body"><figure class="media"><img data-file="cultural-gold-cup-annotated.png" src="research-media/cultural-gold-cup-annotated.png" alt="Redrawn baoxiang flower and Qianlong-era Jin’ou Yonggu Cup, Palace Museum. An arrow points to the boxed ornament on the original cup."></figure>
+    <p class="topic-description" id="about-cultural"><span>AI4Culture: boost cultural outreach and innovation</span></p></div>
+  </article>
+  <article class="tile" data-topic="video" tabindex="0" data-peek aria-labelledby="title-video" aria-describedby="about-video">
+   <div class="titlebar"><h3 id="title-video">Emotion Faithful Video Generation</h3></div>
+   <div class="topic-body"><div class="media film-pair" lang="zh-CN">
+    <section class="film-case" data-case="shawshank"><h4>表情评估<span>《肖申克的救赎》</span></h4>
+     <img class="film-art" data-file="shawshank-still.webp" src="research-media/shawshank-still.webp" alt="AffectVBench。安迪从凝重、警觉到释然。雨中双眼紧闭、嘴巴张开，仰头展臂，雨点四溅。剧照来自导演弗兰克·德拉邦特在美国导演工会的逐镜解读。"></section>
+    <section class="film-case" data-case="nezha"><h4>表情控制<span>真人 → 哪吒</span></h4>
+     <picture class="film-art"><source media="(prefers-reduced-motion: reduce)" data-file="nezha-expression-poster.webp" srcset="research-media/nezha-expression-poster.webp"><img data-file="nezha-expression.gif" src="research-media/nezha-expression.gif" alt="真人表演者驱动哪吒的眉眼和嘴部表情。真人帧来自 PerformRecast，动画是依据《哪吒之魔童降世》剧照制作的二维关键点迁移示例。"></picture></section>
+   </div><p class="topic-description" id="about-video"><span>EmoT2V: support affective computing</span></p></div>
+  </article>
+ </div><p class="direction-description" id="about-aigc"><span>Security · Cultural Heritage · Affective Computing</span></p></div>
+</section>
+<div class="lower">
+ <section class="group" data-direction="pose" aria-labelledby="pose-title">
+  <h2 class="group-heading" id="pose-title" tabindex="0" data-peek aria-describedby="about-pose"><span>3D Pose Presentation <span class="keep-together">(Embodied Intelligence)</span></span></h2>
+  <div class="direction-body"><article class="tile" data-topic="pose"><figure class="media"><img data-file="pose.png" src="research-media/pose.png" width="1672" height="941" alt="A skater, a robot arm, and a running quadruped on a shared 3D coordinate grid."></figure></article>
+   <p class="direction-description" id="about-pose"><span>Funded by Guangdong NSFC, support embodied intelligence</span></p></div>
+ </section>
+ <section class="group applications" data-direction="downstream" aria-labelledby="applications-title">
+  <h2 class="group-heading" id="applications-title" tabindex="0" data-peek aria-describedby="about-downstream">AI-assisted Downstream Tasks (AI+Ocean, AI4Healthcare)</h2>
+  <div class="direction-body"><div class="pair">
+   <article class="tile" data-topic="ocean" tabindex="0" data-peek aria-label="AI+Ocean" aria-describedby="about-ocean"><div class="topic-body">
+    <figure class="media"><img data-file="ocean-final.png" src="research-media/ocean-final.png" alt="AI+Ocean. Video Highlight Detection, Attribute understanding, Grounded-counting perception. An underwater filmstrip and low-light and turbid-water examples."></figure>
+    <p class="topic-description" id="about-ocean"><span>Advance Underwater Intelligence</span></p>
+   </div></article>
+   <article class="tile" data-topic="health" tabindex="0" data-peek aria-label="AI4Healthcare" aria-describedby="about-health"><div class="topic-body"><div class="media scans">
+    <figure><img data-file="scan-head-ct.webp" src="research-media/scan-head-ct.webp" alt="Axial CT image of the head."></figure>
+    <figure><img data-file="scan-head-pet.webp" src="research-media/scan-head-pet.webp" alt="Corresponding axial PET image of the head."></figure>
+    <figure><img data-file="scan-chest-ct.webp" src="research-media/scan-chest-ct.webp" alt="Axial CT image of the chest."><figcaption>CT</figcaption></figure>
+    <figure><img data-file="scan-chest-pet.webp" src="research-media/scan-chest-pet.webp" alt="Corresponding axial PET image of the chest."><figcaption>PET</figcaption></figure>
+   </div><p class="topic-description" id="about-health"><span>Support Doctors and Patients</span></p></div></article>
+  </div><p class="direction-description" id="about-downstream"><span>Underwater Intelligence · Healthcare</span></p></div>
+ </section>
+</div>
+</main>
+</template></div><script>(function(){var host=document.getElementById("research-interests-grid");if(!host.shadowRoot){var template=host.querySelector("template");if(template){host.attachShadow({mode:"open"}).appendChild(template.content)}}
+// On a touchscreen, a second tap hides the same caption.
+const researchRoot=host.shadowRoot.querySelector("main");
+function resetTouchCaptions(){
+ researchRoot.removeAttribute("data-touch");
+ for(const previous of researchRoot.querySelectorAll("[data-touch-open]"))previous.removeAttribute("data-touch-open");
+}
+researchRoot.addEventListener("pointerup",event=>{
+ if(event.pointerType!=="touch" && event.pointerType!=="pen")return;
+ const target=event.target.closest("[data-peek]")||event.target.closest('[data-direction="pose"]');
+ const owner=target?.matches(".group-heading")?target.parentElement:target;
+ const active=owner?.hasAttribute("data-touch-open");
+ resetTouchCaptions();
+ researchRoot.removeAttribute("data-keyboard");
+ researchRoot.setAttribute("data-touch","");
+ if(owner&&!active)owner.setAttribute("data-touch-open","");
+});
+researchRoot.addEventListener("pointermove",event=>{
+ if(event.pointerType==="mouse"){
+  researchRoot.removeAttribute("data-keyboard");
+  if(researchRoot.hasAttribute("data-touch"))resetTouchCaptions();
+ }
+});
+researchRoot.addEventListener("focusin",event=>{
+ if(event.target.matches(":focus-visible")){
+  resetTouchCaptions();
+  researchRoot.setAttribute("data-keyboard","");
+ }
+});
+researchRoot.addEventListener("keydown",event=>{
+ if(event.key==="Tab"||event.key==="Escape")resetTouchCaptions();
+ if(event.key==="Escape")event.target.blur();
+});
+})();</script>
             </div>
         </div>
     </div>
