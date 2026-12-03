@@ -16,6 +16,10 @@
     <link href="css/own.css" rel="stylesheet">
     <link href="css/experience.css" rel="stylesheet">
 <style>
+.findme a {
+    text-decoration: none;
+}
+
 #about .lab-recruitment {
     scroll-margin-top: 3.8rem;
     margin: 1.25rem 0 1.5rem;
@@ -57,6 +61,63 @@
     }
 }
 
+
+.site-navigation {
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 45px;
+    width: 100%;
+    padding-inline: 12px;
+    background: white;
+    font-family: Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+}
+.site-navigation a {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #000;
+}
+.site-navigation .site-brand {
+    gap: 27px;
+    margin-right: 16px;
+    padding-right: 16px;
+    color: #212529;
+    font-size: 25px;
+    line-height: 1.5;
+}
+.site-navigation .site-brand img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    transform: translateY(1px);
+}
+.site-navigation .site-menu-link {
+    padding-inline: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 2.8px;
+}
+.site-navigation a:focus-visible {
+    outline: 2px solid #345684;
+    outline-offset: -2px;
+}
+@media (max-width: 480px) {
+    .site-navigation { padding-inline: 8px; }
+    .site-navigation .site-brand { gap: 9px; padding-right: 4px; margin-right: 3px; font-size: 20px; }
+    .site-navigation .site-menu-link { padding-inline: 8px; font-size: 11px; letter-spacing: 1.5px; }
+}
+@media print {
+    .site-navigation { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -67,36 +128,11 @@
 <script src="https://kit.fontawesome.com/7d22a40f76.js" crossorigin="anonymous"></script>
 
 
-<div id="nav" class="nav nav-bar body-font">
-    <nav class="navbar navbar-expand-lg " style="height: 45px;  text-transform: uppercase;">
-        <!-- Container wrapper -->
-        <div class="container">
-            <a class="navbar-brand" href="#"><img id="MDB-logo"
-                                                  src="./assert/022-unicorn.png"
-                                                  draggable="false" height="30"/>
-            </a>
-            <span class="navbar-brand nav-title" style="font-size: 25px; margin-left: -5px"><a class="nav-link"
-                                                                                               href="./index.html">DAN ZENG</a></span>
-
-            <div class="collapse navbar-collapse nav-text">
-                <ul class="nav" style="font-size: 13px">
-                    <!--                    <li class="nav-item"><a class="nav-link" style="color:black" href="#top">RESEARCH</a></li>-->
-                    <li class="nav-item"><a class="nav-link" style="color:black"
-                                            href="./publication.html">PUBLICATION</a>
-                    </li>
-                    <!--                    <li class="nav-item"><a class="nav-link" style="color:black" href="#publication">AWARDS AND-->
-                    <!--                        SERVICES</a></li>-->
-                    <li class="nav-item"><a class="nav-link" style="color:black" href="./files/CurriculumVitae_DZeng_202609_en.pdf">CV</a>
-                    </li>
-                    <!--                <li class="nav-item"><a class="nav-link" style="color:white" href="#contact">Contact</a></li>-->
-                </ul>
-            </div>
-            <!-- Collapsible wrapper -->
-        </div>
-        <!-- Container wrapper -->
-    </nav>
-</div>
-
+<nav id="nav" class="site-navigation" aria-label="Main">
+  <a class="site-brand" href="./index.html" aria-current="page"><img src="./assert/022-unicorn.png" alt="" width="30" height="30" draggable="false"><span>DAN ZENG</span></a>
+  <a class="site-menu-link" href="./publication.html">PUBLICATION</a>
+  <a class="site-menu-link" href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf">CV</a>
+</nav>
 <div class="header main_context grey-background">
     <div class="center clearfix">
         <div class="flex flex-justify-center flex-wrap flex-center">
@@ -467,12 +503,7 @@ researchRoot.addEventListener("keydown",event=>{
         });
     });
 </script>
-<!-- Navbar -->
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('#nav').scrollToFixed();
-    });
-</script>
+
 
 <script>
     // 初始化显示所有内容

@@ -7,11 +7,8 @@
 :root{--ink:#333940;--muted:#515961;--link:#344884;--line:#e2e5e8;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font-family:var(--sans);line-height:1.5}
 .wrap{width:min(calc(100% - 88px),1240px);margin:0 auto}a{color:var(--link);text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #477abb;outline-offset:3px}
-header{border-bottom:1px solid var(--line)}.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:600 25px/1.25 var(--serif);text-decoration:none;color:var(--ink);letter-spacing:-.03em}
-.main-nav{display:flex;align-self:stretch;align-items:stretch;gap:27px}.main-nav a{font-size:14px;display:flex;align-items:center;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;padding:3px 0 1px}.main-nav a[aria-current],.main-nav a:hover{color:var(--link);border-bottom-color:var(--link)}
 main{padding-bottom:48px}.intro{padding:38px 0 19px}.intro h1{font:650 clamp(33px,4vw,47px)/1.12 var(--sans);letter-spacing:-.038em;margin:0 0 11px}.intro p{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 19px;font-size:14px;color:var(--muted);margin:0}.intro p a{font-weight:600}
-.years{display:flex;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.years a{font-size:13px;font-weight:600;color:var(--link);text-decoration:none;font-variant-numeric:tabular-nums}.years a:hover{text-decoration:underline}
-.year{scroll-margin:20px}.year h2{font:650 26px/1.2 var(--sans);letter-spacing:-.035em;margin:29px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.year,.paper,#content{scroll-margin-top:55px}.year h2{font:650 26px/1.2 var(--sans);letter-spacing:-.035em;margin:29px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .paper{padding:24px 0;display:grid;grid-template-columns:minmax(185px,26%) minmax(0,1fr);align-items:center;gap:clamp(27px,3.1vw,44px);border-bottom:1px solid var(--line)}
 .figure{position:relative;display:flex;align-items:center;justify-content:center;min-height:128px;padding:26px 4px 4px;background:#fff;box-shadow:0 3px 9px #1824322b,0 0 0 1px #e9eaec;cursor:zoom-in}
 .figure img{display:block;width:100%;height:auto;max-height:195px;object-fit:contain}.figure picture{display:block;width:100%}
@@ -24,10 +21,66 @@ main{padding-bottom:48px}.intro{padding:38px 0 19px}.intro h1{font:650 clamp(33p
 footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}
 dialog{width:fit-content;max-width:min(1120px,95vw);max-height:92vh;overflow:auto;padding:17px;border:1px solid #c6c9cd;color:var(--ink);box-shadow:0 12px 48px #14213b3b}dialog::backdrop{background:#121923bb}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(89vh - 135px);margin:auto;object-fit:contain}.modal-bar{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:12px}.modal-bar p{font-size:15px;line-height:1.4;font-weight:600;margin:0}.modal-bar button{flex:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:3px;padding:5px 10px;font:600 13px var(--sans);color:var(--ink)}
 .marked-title{margin-bottom:8px;line-height:1.35}.marked-title h3{display:inline;margin:0}.citation-milestone{display:inline-block;white-space:nowrap;margin-inline-start:3px;color:#75521e;font-size:14px;font-weight:650;text-decoration:none}.citation-milestone span{color:#a86b12}.citation-milestone:hover,.citation-milestone:focus-visible{text-decoration:underline}
-.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:white;padding:6px;z-index:5}
-@media(max-width:720px){.wrap{width:calc(100% - 42px)}.bar{min-height:60px}.brand{font-size:22px}.main-nav{gap:14px}.main-nav a{font-size:13px}.intro{padding:31px 0 17px}.years{gap:8px 15px}.paper{grid-template-columns:minmax(135px,29%) minmax(0,1fr);gap:18px}.figure{min-height:90px}.citation p{font-size:14px}.citation h3{font-size:17px}.year h2{font-size:29px}}
-@media(max-width:550px){.wrap{width:calc(100% - 38px)}.bar{gap:10px}.main-nav{gap:12px}.paper{grid-template-columns:1fr;gap:15px;padding:21px 0}.figure{width:min(100%,350px);min-height:90px}.figure img{max-height:170px}.text-paper{gap:10px}.intro p{font-size:13px;gap:3px 14px}.years{gap:8px 16px}.year h2{margin-top:24px;font-size:24px}.citation h3{font-size:19px}.citation p{font-size:15px}}
-@media print{.bar,.years,dialog,footer,.skip{display:none!important}.wrap{width:95%}.paper{break-inside:avoid}.intro{padding:0 0 10px}.links a{text-decoration:none}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:white;padding:6px;z-index:15}
+@media(max-width:720px){.wrap{width:calc(100% - 42px)}.intro{padding:31px 0 17px}.paper{grid-template-columns:minmax(135px,29%) minmax(0,1fr);gap:18px}.figure{min-height:90px}.citation p{font-size:14px}.citation h3{font-size:17px}.year h2{font-size:29px}}
+@media(max-width:550px){.wrap{width:calc(100% - 38px)}.paper{grid-template-columns:1fr;gap:15px;padding:21px 0}.figure{width:min(100%,350px);min-height:90px}.figure img{max-height:170px}.text-paper{gap:10px}.intro p{font-size:13px;gap:3px 14px}.year h2{margin-top:24px;font-size:24px}.citation h3{font-size:19px}.citation p{font-size:15px}}
+@media print{dialog,footer,.skip{display:none!important}.wrap{width:95%}.paper{break-inside:avoid}.intro{padding:0 0 10px}.links a{text-decoration:none}}
+.site-navigation {
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 45px;
+    width: 100%;
+    padding-inline: 12px;
+    background: white;
+    font-family: Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+}
+.site-navigation a {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #000;
+}
+.site-navigation .site-brand {
+    gap: 27px;
+    margin-right: 16px;
+    padding-right: 16px;
+    color: #212529;
+    font-size: 25px;
+    line-height: 1.5;
+}
+.site-navigation .site-brand img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    transform: translateY(1px);
+}
+.site-navigation .site-menu-link {
+    padding-inline: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 2.8px;
+}
+.site-navigation a:focus-visible {
+    outline: 2px solid #345684;
+    outline-offset: -2px;
+}
+@media (max-width: 480px) {
+    .site-navigation { padding-inline: 8px; }
+    .site-navigation .site-brand { gap: 9px; padding-right: 4px; margin-right: 3px; font-size: 20px; }
+    .site-navigation .site-menu-link { padding-inline: 8px; font-size: 11px; letter-spacing: 1.5px; }
+}
+@media print {
+    .site-navigation { display: none; }
+}
+
 </style>
 </head>
 <body id="top">
@@ -39,9 +92,13 @@ dialog{width:fit-content;max-width:min(1120px,95vw);max-height:92vh;overflow:aut
 <symbol id="icon-code" viewBox="0 0 20 20"><path d="m6 6-4 4 4 4m8-8 4 4-4 4M11.7 3.5 8.3 16.5"/></symbol>
 <symbol id="icon-play" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m8 7 5 3-5 3z"/></symbol>
 </defs></svg>
-<header><div class="wrap bar"><a class="brand" href="./index.html">Dan Zeng</a><nav class="main-nav" aria-label="Main"><a href="./index.html">Home</a><a href="./publication.html" aria-current="page">Selected Publications</a><a href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf" target="_blank" rel="noopener">CV</a></nav></div></header>
+<nav id="nav" class="site-navigation" aria-label="Main">
+  <a class="site-brand" href="./index.html"><img src="./assert/022-unicorn.png" alt="" width="30" height="30" draggable="false"><span>DAN ZENG</span></a>
+  <a class="site-menu-link" href="./publication.html" aria-current="page">PUBLICATION</a>
+  <a class="site-menu-link" href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf">CV</a>
+</nav>
 <main class="wrap" id="content"><div class="intro"><h1>Selected Publications</h1><p><a href="https://www.danzeng.org/files/CurriculumVitae_DZeng_202612_en.pdf">Full publication list in CV</a><span># Corresponding author</span><span>* Equal contribution</span></p></div>
-<nav class="years" aria-label="Jump to a publication year"><a href="#y2027">2027</a><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2020">2020</a><a href="#y2019">2019</a><a href="#y2018">2018</a><a href="#y2017">2017</a><a href="#y2016">2016</a><a href="#y2015">2015</a></nav><section class="year" id="y2027" aria-labelledby="year-2027"><h2 id="year-2027">2027</h2>
+<section class="year" id="y2027" aria-labelledby="year-2027"><h2 id="year-2027">2027</h2>
 <article id="C26" data-venue="AAAI" class="paper with-figure">
          <a class="figure" href="publication-assets/glare-fig1.webp" data-detail-motion="publication-assets/glare-fig1-motion.webp" data-detail-alt="GLARE-Face Figure 1: global DINO injection in VAR and local DINO masked autoregression at each scale" aria-label="Enlarge figure for GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration">
      <picture><source media="(prefers-reduced-motion: no-preference)" srcset="publication-assets/glare-fig1-local-dino-motion.webp"><img src="publication-assets/glare-fig1-local-dino.webp" width="1056" height="558" loading="eager" alt="Uniform (red) and local-aware (green) initialization reach the same minimum on the upper curve. On the lower curve, uniform initialization stops in a shallower minimum."></picture>
